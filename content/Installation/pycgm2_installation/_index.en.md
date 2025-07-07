@@ -8,7 +8,10 @@ weight: 2
 ---
 
 {{< notice "info" >}}
-  pyCGM2 is implemented for **python 3.7 to python 3.11**. installation was tested for **Microsoft Windows 10**.
+  pyCGM2 is implemented for **python 3.9 to python 3.11**.  
+  Development and testing are primarily conducted with Python 3.10
+
+
 {{< /notice >}}
 
 This flowchart presents the different installation stages whether you are a Vicon or a QTM user.
@@ -46,14 +49,14 @@ flowchart LR
 
 ### create your virtual environment
 
-Launch the **anaconda prompt (miniconda)**, then, for creating a python 3.9 virtual environment, names `pycgm39` , type the commands :
+Launch the **anaconda prompt (miniconda)**, then, for creating a python 3.10 virtual environment, names `pycgm310` , type the commands :
 
 ```bash
-conda create --name pycgm39 python=3.9
-conda activate pycgm39
+conda create --name pycgm310 python=3.10
+conda activate pycgm310
 ```
 
-the second line activate the `pycgm39` environement
+the second line activate the `pycgm310` environement
 
 
 Find out more about virtual environment :
@@ -67,11 +70,11 @@ A ready to install package is available in the [pyCGM2 conda channel](https://an
 To install it, Launch the **anaconda prompt (miniconda)**,  type the commands :
 
 ```bash
-conda activate pycgm39
+conda activate pycgm310
 conda install -c pycgm2 pycgm2
 ```
 
-The former command installs the package in the folder `PATH_TO_MINICONDA\envs\pycgm39\Lib\site-packages`
+The former command installs the package in the folder `PATH_TO_MINICONDA\envs\pycgm310\Lib\site-packages`
 
 #### developper mode
 
@@ -84,10 +87,9 @@ or
 Launch the **anaconda prompt (miniconda)**,  type the commands :
 
 ```bash
-conda activate pycgm39
-cd C:/PATH/TO/YOUR/LOCAL/PYCGM2/FOLDER
-conda install conda-forge::btk
-conda install -c opensim-org opensim
+cd path/to/my/pycgm2/folder
+conda env create -f environment.yml
+conda activate pycgm310
 pip install -e .
 ```
 
@@ -100,14 +102,23 @@ pip install -e .
 If you are a **Vicon Nexus User**, type the command below to enable interaction with Vicon Nexus
 
 ```bash
-cd C:\Program Files\Vicon\Nexus2.15\SDK\Win64\Python
-install_vicon_nexus_api.bat
-install_vicon_nexus_utils.bat
+pyCGM2-setup_NexusPackages.exe
+pyCGM2-generate_pyCGM2_Nexus.exe
 ```
-*note:* 
- 
- * this commands may require to be run in **administrator mode**
- * installer only tested from nexus 2.15
+
+ - The first command installs the Vicon-distributed Python packages into Nexus’s internal SDK folder.
+ - The second command creates a ready-to-use CGM2.3 pipeline that can be imported into Nexus. It is configured to activate your pyCGM2 environment using a script located in `C:/Users/YourName/AppData/pycgm2`.
+
+
+{{< notice "warning" >}}
+the first command may require to run in **administrator mode** the anaconda console
+{{< /notice >}}
+
+Afterwards, you can import the ready-to-use pyCGM23-{EnvironmentName}-CGM23.Pipeline into Nexus.
+This pipeline includes pre-configured operations for running CGM2.3, gait event detection algorithms, and gap filling.
+
+![nexuspipelines](nexus_CGM23_pipeline.JPG)
+
 
 
 ### For QTM users -  setup a pyCGM2 project
