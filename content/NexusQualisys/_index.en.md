@@ -9,36 +9,42 @@ weight: 4
 ---
 
 
-<p class="text-danger">Please note that this documentation pertains exclusively to the <strong>release candidate of pyCGM2 version 4.3-rc3</strong>. This specific release has not undergone internal testing by the developers at Vicon and Qualisys.</p>
+<p class="text-danger">
+  <strong>Note:</strong> This documentation pertains exclusively to the <strong>release candidate of pyCGM2 version 4.4-rc1</strong>. This specific release has not undergone internal testing by the developers at Vicon and Qualisys.
+</p>
 
 <div class="alert alert-info" role="alert">
-<strong>Important:</strong> This resource focuses solely on the command-line usage of pyCGM2, excluding interactions through graphical user interfaces. For applications involving Nexus or QTM integration, please consult the respective official documentation.
+  <strong>Important:</strong> This resource focuses solely on the command-line usage of pyCGM2, excluding interactions through graphical user interfaces. For applications involving Nexus or QTM integration, please consult the respective official documentation.
 </div>
 
+## Getting Started
 
+Interaction with Nexus and QTM has been significantly improved since **pyCGM2 Version 4.3.0**.
 
-## Getting start
+A single, unified command, `pyCGM2.exe`, now manages all package operations and workflows.
 
-The interaction with Nexus and QTM were heavily improved from **pyCGM2 Version 4.3.0**
-
-
-A single and more explicit command `pyCGM2.exe` rulls out all the package 
+{{< notice "info" >}}
+For developers, this executable points to the Python script `pycgm2path/Apps/Commands/rullThemAllCommands.py`.
+{{< /notice >}}
 
 {{< notice "tip" >}}
-  type `pyCGM2.exe -h` or `pyCGM2.exe --help` to dive it the different commands 
+Type `pyCGM2.exe -h` or `pyCGM2.exe --help` to explore the available commands and options.
 {{< /notice >}}
 
 ![qtmeventShortcuts](pycm2exe_mainCommands.png)
 
-the `pyCGM2.exe` is composed of 3 subcommands : 
- * SETTINGS
- * NEXUS 
- * QTM  
+The `pyCGM2.exe` tool is organized into three main subcommands:
 
-that you can explore with `pyCGM2.exe NEXUS -h` or `pyCGM2.exe QTM -h`. 
+- **SETTINGS**: Manage configuration and environment settings.
+- **NEXUS**: Interact with Vicon Nexus for data processing and automation.
+- **QTM**: Work with Qualisys Track Manager (QTM) for motion capture workflows.
 
-check out the next pages to find out how to work with NEXUS and QTM commands
+You can explore each subcommand in detail using:
+- `pyCGM2.exe NEXUS -h`
+- `pyCGM2.exe QTM -h`
 
-  
+{{< notice "info" >}}
+For Nexus users: If you have set up the pre-configured Nexus pipeline, you may not need to use `pyCGM2.exe` directly for standard workflows.
+{{< /notice >}}
 
-
+Check out the next pages to find out how to work

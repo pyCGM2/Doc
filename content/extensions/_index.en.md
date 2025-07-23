@@ -5,7 +5,7 @@ icon: "ti-credit-card" # themify icon pack : https://themify.me/themify-icons
 description: "pyCGM2 related projects"
 # type dont remove or customize
 type : "docs"
-weight: 5
+weight: 7
 ---
 
 pyCGM2 plays a central role in the development of instrumented evaluation methods at the motion analysis laboratory of **the University Hospital of Nantes**, France.

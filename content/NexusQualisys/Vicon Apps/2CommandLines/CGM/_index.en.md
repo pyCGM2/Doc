@@ -8,7 +8,7 @@ weight: 1
 ---
 
 {{< notice "info" >}}
-Before running any commands, be sure your virtual python environment is activated. Type `activate pycgm39`
+Before running any commands, be sure your virtual python environment is activated.
 {{< /notice >}}
 
 

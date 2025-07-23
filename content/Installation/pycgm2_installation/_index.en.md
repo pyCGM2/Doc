@@ -10,95 +10,108 @@ weight: 2
 {{< notice "info" >}}
   pyCGM2 is implemented for **python 3.9 to python 3.11**.  
   Development and testing are primarily conducted with Python 3.10
-
-
 {{< /notice >}}
 
-This flowchart presents the different installation stages whether you are a Vicon or a QTM user.
+You can install pyCGM2 in two different ways, depending on your needs:
+
+- **User mode:**  
+  This option is recommended if you simply want to use pyCGM2 without modifying its source code. The installation is straightforward and uses the official conda channel.
+
+- **Developer mode:**  
+  Choose this option if you plan to contribute to pyCGM2 or need to make changes to the source code. You will download the source code and install pyCGM2 in "editable" mode, so any changes you make are immediately reflected.
+
+Select the option below that best fits your use case and follow
 
 
-<center>
-<figure>
-{{< mermaid align="left" theme="neutral" >}}
-flowchart LR
-   id00[setup python]
-   id0[create a virtual environment]
-   id00-->id0
-   subgraph pyCGM2_Install
-    id1[install pycgm2 from conda]
-    subgraph developper
-    direction TB
-    id2[download source code]
-    id3[install pyCGM2]
-    end
-   end 
-   id2-->id3
-   id1---|or|developper
-   id0-->pyCGM2_Install
-   subgraph ViconUser
-   id4[install nexus API]
-   end
-   pyCGM2_Install-->ViconUser
-   subgraph QTMUser
-   id5[setup QTM project]
-   end
-   pyCGM2_Install-->QTMUser
-{{< /mermaid >}}
-</center>
+### User mode
+
+To install pyCGM2 as a regular user, follow these steps:
+
+1. **Open the Anaconda Prompt (Miniconda)**  
+   You can find it in your Start menu or by searching "Anaconda Prompt".
+
+2. **Create a Python 3.10 virtual environment**  
+   Type the following command to create a new environment named `pycgm310`:
+   ```bash
+   conda create --name pycgm310 python=3.10
+   ```
+   This step ensures that pyCGM2 runs in an isolated environment with the correct Python version.
+
+3. **Activate your new environment**  
+   Enable the environment with:
+   ```bash
+   conda activate pycgm310
+   ```
+
+4. **Install pyCGM2 from the conda channel**  
+   Run:
+   ```bash
+   conda install -c pycgm2 pycgm2
+   ```
+   This command downloads and installs pyCGM2 and its dependencies from the official pyCGM2 conda channel.
+
+After installation, pyCGM2 will be available in your environment.  
+You can find the installed package in:  
+`PATH_TO_MINICONDA\envs\pycgm310\Lib\site-packages`
+
+**Tip:**  
+Using a virtual environment helps keep your Python projects organized and avoids conflicts
 
 
-### create your virtual environment
+### Developer mode
 
-Launch the **anaconda prompt (miniconda)**, then, for creating a python 3.10 virtual environment, names `pycgm310` , type the commands :
+If you want to contribute to pyCGM2 or make changes to its source code, follow these steps to install pyCGM2 in developer mode:
 
-```bash
-conda create --name pycgm310 python=3.10
-conda activate pycgm310
-```
+1. **Download the pyCGM2 source code**  
+   You have two options:
+   - Download the latest [release](https://github.com/pyCGM2/pyCGM2/releases) and unzip it,  
+     **or**
+   - Clone the [master branch](https://github.com/pyCGM2/pyCGM2) from GitHub using your preferred version control tool (GitHub Desktop, Sourcetree, etc.).
 
-the second line activate the `pycgm310` environement
+2. **Open the Anaconda Prompt (Miniconda)**  
+   You can find it in your Start menu or by searching "Anaconda Prompt".
+
+3. **Navigate to the pyCGM2 folder**  
+   Use the `cd` command to go to the folder where you downloaded or cloned pyCGM2:
+   ```bash
+   cd path/to/my/pycgm2/folder
+   ```
+
+4. **Create the pre-configured Python environment**  
+   Run:
+   ```bash
+   conda env create -f environment.yml
+   ```
+   This will create a Python 3.10 virtual environment named `pycgm310`.  
+   If you want to use a different name, use:
+   ```bash
+   conda env create -f environment.yml -n newName
+   ```
+
+   {{< notice "info" >}}
+   This command may require few minutes to check the compatibility of the provided environment
+   {{< /notice >}}
+
+1. **Activate your environment**  
+   ```bash
+   conda activate pycgm310
+   ```
+
+2. **Install pyCGM2 in editable mode**  
+   Run:
+   ```bash
+   pip install -e .
+   ```
+   The `-e` flag ("editable" mode) means any changes you make to the source code will be immediately available in your environment, without needing to reinstall.
+
+{{< notice "warning" >}}
+If you move or rename the pyCGM2 package folder after installation, it will no longer be found by Python.
+{{< /notice >}}
 
 
-Find out more about virtual environment :
-
- * [why-you-should-use-a-virtual-environment](https://towardsdatascience.com/why-you-should-use-a-virtual-environment-for-every-python-project-c17dab3b0fd0) for every python project
-
-### pyCGM2 Installation
-
-A ready to install package is available in the [pyCGM2 conda channel](https://anaconda.org/pyCGM2), 
-
-To install it, Launch the **anaconda prompt (miniconda)**,  type the commands :
-
-```bash
-conda activate pycgm310
-conda install -c pycgm2 pycgm2
-```
-
-The former command installs the package in the folder `PATH_TO_MINICONDA\envs\pycgm310\Lib\site-packages`
-
-#### developper mode
-
-First, you need to download the pyCGM2 source code on your laptop. you have 2 options
-
- * download  the last  [release]( https://github.com/pyCGM2/pyCGM2/releases) , then unzipping it 
-or
- * clone the github [master branch](https://github.com/pyCGM2/pyCGM2) with your subversion software (github desktop, sourceTree, ...)
-
-Launch the **anaconda prompt (miniconda)**,  type the commands :
-
-```bash
-cd path/to/my/pycgm2/folder
-conda env create -f environment.yml
-conda activate pycgm310
-pip install -e .
-```
-
-`pip install -e .` is used to install a Python package through pip in "editable" mode. The -e flag indicates that the package should be installed in a way that any changes made to its source code will immediately affect the installed version. The . (dot) signifies that the package to be installed is located in the current directory. This is especially useful for developers who want to test changes to a package without repeatedly reinstalling it
 
 
-
-### For vicon users -  install the Nexus API
-
+### For vicon users -  install the Nexus packages
 If you are a **Vicon Nexus User**, type the command below to enable interaction with Vicon Nexus
 
 ```bash
@@ -115,6 +128,13 @@ the first command may require to run in **administrator mode** the anaconda cons
 {{< /notice >}}
 
 Afterwards, you can import the ready-to-use pyCGM23-{EnvironmentName}-CGM23.Pipeline into Nexus.
+
+- go to your nexus pipeline panel and select import
+![nexusImport](nexus_import.png)
+  
+- the pre configured pipeline is located in `C:\Users\Public\Documents\Vicon\Nexus2.x\Configurations\Pipelines`
+
+
 This pipeline includes pre-configured operations for running CGM2.3, gait event detection algorithms, and gap filling.
 
 ![nexuspipelines](nexus_CGM23_pipeline.JPG)
