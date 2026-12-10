@@ -8,11 +8,11 @@ weight: 1
 ---
 
 {{< notice "info" >}}
-  pyCGM2 is implemented for **python 3.7 to python 3.11**. installation was tested for **Microsoft Windows 10**.
+  pyCGM2 5.0 requires **python 3.10 or python 3.11** and runs on **Microsoft Windows**.
 {{< /notice >}}
 
 
-First, we recommand to install the **Miniconda** python distribution.  Then, **optionaly**, we also recommand to create a virtual python environment to isolate your pycgm2 project from other projects and applications on your system.
+First, we recommend installing the **Miniconda** python distribution. A conda environment is **required**: pyCGM2 depends on btk and OpenSim, which are distributed through conda. You will create this environment on the [next page]({{< relref "/Installation/pycgm2_installation" >}}).
 
 
 ## Miniconda installation
@@ -23,13 +23,11 @@ First, we recommand to install the **Miniconda** python distribution.  Then, **o
 
 * run the downloaded file and follow installation with default argument.  
 
-Once installed, You will see **the Anaconda-64 bits** in you start menu. This directory contains the **anaconda prompt (miniconda)** which will be use to run our python script.
+Once installed, you will see **the Anaconda-64 bits** in your start menu. This directory contains the **anaconda prompt (miniconda)** which will be used to run our python scripts.
 
 ![minicondaConsole](anacondaConsole.png)
 
 
 ## some python readings 
 
- * [learning python for biomechanics](https://kineticstoolkit.uqam.ca/doc/python_for_beginners.html) written by Felix Chenier (UQAM, Montréal)
-
-
+ * [learning python for biomechanics](https://kineticstoolkit.uqam.ca/doc/python_intro.html) written by Felix Chenier (UQAM, Montréal)

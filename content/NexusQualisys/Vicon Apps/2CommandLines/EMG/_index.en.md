@@ -8,101 +8,78 @@ weight: 5
 ---
 
 {{< notice "info" >}}
-Before running any commands, be sure your virtual python environment is activated.
+Before running any command, activate your pyCGM2 environment (`conda activate pycgm310`).
 {{< /notice >}}
 
-Similarly to plot commands, emg commands propose convenient emg representation
+Like the [gait plots]({{< relref "/NexusQualisys/Vicon Apps/2CommandLines/Gait Plots" >}}), the EMG commands plot the EMG of the trial loaded in Nexus or of the trials marked in Eclipse.
 
-To find out the different plot commands, type 
 ```bash
-pycgm2.exe NEXUS Plots EMG -h
+pyCGM2 NEXUS Plots EMG -h
 ```
 
+| Command | Plot |
+|---|---|
+| `pyCGM2 NEXUS Plots EMG Temporal` | EMG along the trial loaded in Nexus |
+| `pyCGM2 NEXUS Plots EMG Normalized` | time-normalized EMG envelopes (trial loaded in Nexus or *n* trials marked in Eclipse) |
+| `pyCGM2 NEXUS Plots EMG Comparison` | comparison of the time-normalized EMG envelopes of two trials marked in Eclipse |
+
 {{< notice "warning" >}}
-Except *temporal representation*, all commands require you previously identified gait events  
+Except the *Temporal* plot, the EMG commands need gait events. Use `-ige` to ignore them.
 {{< /notice >}}
-
-<div style="max-height: 800px; overflow-y: auto;">
-<center>
-<figure>
-{{< mermaid align="left" theme="neutral" >}}
-flowchart LR
-  id0[load a gait trial with model outputs]
-
-  id01[marked two gait trials \n in eclipse]
-
-  id02[marked *n* gait trials \n in eclipse]
-
-subgraph EMG
-    
-    subgraph emgSub[" "]
-        id41[temporal representation]
-        id411[pycgm2.exe NEXUS Plots EMG Temporal ]
-        style id411 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-        
-        id42[Time-Normalized representation]
-        id421[pycgm2.exe NEXUS Plots EMG Normalized ]
-        style id421 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-    end
-    
-    id43[Comparison]
-    id431[pycgm2.exe NEXUS Plots EMG Comparison ]
-    style id431 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-  end
-
-
-  
-  id0--->emgSub
-  id41--command---id411
-  id42--command---id421
-  id43--command---id431
-
-  id01---> id43
-  id02---> id42
-
-{{< /mermaid >}}
-</center>
-</div> 
-
-
-**To know input arguments** 
- * type `pycgm2.exe NEXUS Plots EMG Normalized -h ` 
- * Refer to the [documentation API](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#EMG)
-
 
 
 ## Preliminary settings
 
-{{< notice "warning" >}}
-EMG plot command failed if you have not labelled your analog channels as follow 
-{{< /notice >}}
+### Label the analog channels
+
+The EMG commands look for analog channels named `EMG1` to `EMG16`. Label your EMG channels in Nexus accordingly:
 
 ![nexusEMGconfig](nexusEMGconfig.jpg)
 
 
-We predefined the location of 16 emg devices. 
+### Edit the EMG settings of the session
 
-| EMG channel   | Muscle            | Side    |
+The file `emg.settings` maps each channel to a muscle, a side (`Context`) and a normal activity pattern plotted in the background. To create and edit it, load a trial of the session in Nexus, then type:
+
+```bash
+pyCGM2 SETTINGS RemoteEmg
+```
+
+This command copies the default `emg.settings` into the session folder (if it is not there yet) and opens it. Without Nexus, a dialog asks for the folder. In the pre-configured pipeline, the same command is the *pyCGM2-Edit-EMG* operation.
+
+The default configuration is:
+
+| EMG channel | Muscle | Side |
 |:-------------:|:-----------------:|:-------:|
-| EMG1          | rectus femoris    | Left    |
-| EMG2          | rectus femoris    | Right   |
-| EMG3          | vastus lateralis  | Left    |
-| EMG4          | vastus lateralis  | Right   |
-| EMG5          | semitendinosus    | Left    |
-| EMG6          | semitendinosus    | Right   |
-| EMG7          | tibialis anterior | Left    |
-| EMG8          | tibialis anterior | Right   |
-| EMG9          | soleus            | Left    |
-| EMG10         | soleus            | Right   |
-| EMG11         | None              | None    |
-| EMG12         | None              | None    |
-| EMG13         | None              | None    |
-| EMG14         | None              | None    |
-| EMG15         | None              | None    |
-| EMG16         | None              | None    |
+| EMG1 | rectus femoris (RECFEM) | Left |
+| EMG2 | rectus femoris (RECFEM) | Right |
+| EMG3 | vastus lateralis (VASLAT) | Left |
+| EMG4 | vastus lateralis (VASLAT) | Right |
+| EMG5 | semitendinosus (SEMITE) | Left |
+| EMG6 | semitendinosus (SEMITE) | Right |
+| EMG7 | tibialis anterior (TIBANT) | Left |
+| EMG8 | tibialis anterior (TIBANT) | Right |
+| EMG9 | soleus (SOLEUS) | Left |
+| EMG10 | soleus (SOLEUS) | Right |
+| EMG11 to EMG16 | not set | |
 
-{{< notice "tip" >}}
- Consult the [FAQ]({{< ref "FAQ" >}})  page if you want to modify this configuration. 
-{{< /notice >}}
+The list of available normal activity patterns is given at the top of `emg.settings`.
 
 
+## Options
+
+| Argument | Commands | Description |
+|---|---|---|
+| `-bpf`, `--BandpassFrequencies` | all | bandpass filter frequencies, e.g. `-bpf 20 200` |
+| `-elf`, `--EnvelopLowpassFrequency` | all | cut-off frequency of the low-pass filter of the envelope |
+| `-r`, `--raw` | Temporal | plot the non-rectified signal |
+| `-ina`, `--ignoreNormalActivity` | Temporal | do not plot the normal activity in the background |
+| `-c`, `--consistency` | Normalized, Comparison | plot all cycles instead of the mean and standard deviation |
+| `-ige`, `--ignoreGaitEvent` | Normalized, Comparison | ignore the gait events |
+
+```bash
+pyCGM2 NEXUS Plots EMG Temporal -r -bpf 20 200
+pyCGM2 NEXUS Plots EMG Normalized -c -bpf 20 200 -elf 6
+```
+
+API documentation: [EMG](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#pyCGM2-NEXUS-Plots-EMG).

@@ -9,152 +9,89 @@ weight: 4
 
 
 {{< notice "info" >}}
-Before running any commands, be sure your virtual python environment is activated. 
+Before running any command, activate your pyCGM2 environment (`conda activate pycgm310`).
 {{< /notice >}}
 
-To find out the different plot commands, type 
+To list the plot commands, type:
+
 ```bash
-pycgm2.exe NEXUS Plots -h
+pyCGM2 NEXUS Plots -h
 ```
 
-![nexusPlotCommands](nexusPlotCommands.jpg)
+| Command | Plot |
+|---|---|
+| `pyCGM2 NEXUS Plots STP` | spatio-temporal parameters |
+| `pyCGM2 NEXUS Plots Kinematics Temporal` | kinematics along the trial |
+| `pyCGM2 NEXUS Plots Kinematics Normalized` | time-normalized kinematics |
+| `pyCGM2 NEXUS Plots Kinematics Comparison` | comparison of the time-normalized kinematics of two trials |
+| `pyCGM2 NEXUS Plots Kinematics MAP` | Movement Analysis Profile |
+| `pyCGM2 NEXUS Plots Kinetics Temporal` | kinetics along the trial |
+| `pyCGM2 NEXUS Plots Kinetics Normalized` | time-normalized kinetics |
+| `pyCGM2 NEXUS Plots Kinetics Comparison` | comparison of the time-normalized kinetics of two trials |
+| `pyCGM2 NEXUS Plots Reaction Temporal` | ground reaction forces along the trial |
+| `pyCGM2 NEXUS Plots Reaction Normalized` | time-normalized ground reaction forces |
+| `pyCGM2 NEXUS Plots Reaction Comparison` | comparison of the time-normalized ground reaction forces of two trials |
 
-
-This flowchart describes the different scenario and available plot commands. 
-For instances, you can plot time normalized kinematic either after loading your trial into nexus or marked serveral trials in the vicon eclipse data manager. The comparison plot only traces data from 2 eclipse-marked trials.  
+EMG plots are described on the [EMG page]({{< relref "/NexusQualisys/Vicon Apps/2CommandLines/EMG" >}}).
 
 {{< notice "warning" >}}
-except *temporal representation*, all commands require you previously identified gait events  
+Except the *Temporal* plots, all commands need gait events (see [Events]({{< relref "/NexusQualisys/Vicon Apps/2CommandLines/Events" >}})).
 {{< /notice >}}
 
+
+## Which trials are plotted?
+
+- **Temporal** plots use the trial loaded in Nexus.
+- **Normalized**, **STP** and **MAP** plots use the trial loaded in Nexus, or the trials marked in the Vicon Eclipse data manager.
+- **Comparison** plots use **two** trials marked in Eclipse.
 
 <div style="max-height: 800px; overflow-y: auto;">
 <center>
 <figure>
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
-  id0[load a gait trial with model outputs]
+  id0[gait trial loaded in Nexus, with model outputs and events]
+  id01[two gait trials marked in Eclipse]
+  id02[n gait trials marked in Eclipse]
 
-  id01[marked two gait trials \n in eclipse]
-
-  id02[marked *n* gait trials \n in eclipse]
-
-  subgraph SpatioTemporal
-    id1[pycgm2.exe NEXUS Plots STP ]
-    style id1 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
+  subgraph Summary
+    id1[pyCGM2 NEXUS Plots STP]
+    id11[pyCGM2 NEXUS Plots Kinematics MAP]
   end
 
-  subgraph MouvementAmbulationProfile
-    id11[pycgm2.exe NEXUS Plots MAP ]
-    style id11 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
+  subgraph Temporal
+    id21[pyCGM2 NEXUS Plots Kinematics/Kinetics/Reaction Temporal]
   end
 
-  subgraph Kinematics
-
-    subgraph kinematicSub[" "]
-        id21[temporal representation]
-        id211[pycgm2.exe NEXUS Plots Kinematics Temporal ]
-        style id211 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-        
-        id22[Time-Normalized representation]
-        id221[pycgm2.exe NEXUS Plots Kinematics Normalized ]
-        style id221 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-    end
-
-    id23[Comparison]
-    id231[pycgm2.exe NEXUS Plots Kinematics Comparison ]
-    style id231 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-  end
- 
-
-
-subgraph Kinetics
-
-    subgraph kineticSub[" "]
-        id31[temporal representation]
-        id311[pycgm2.exe NEXUS Plots Kinetics Temporal ]
-        style id311 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-        
-        id32[Time-Normalized representation]
-        id321[pycgm2.exe NEXUS Plots Kinetics Normalized ]
-        style id321 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-    end
-    
-    id33[Comparison]
-    id331[pycgm2.exe NEXUS Plots Kinetics Comparison ]
-    style id331 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
+  subgraph Normalized
+    id22[pyCGM2 NEXUS Plots Kinematics/Kinetics/Reaction Normalized]
   end
 
-subgraph Reaction
-    
-    subgraph reactionSub[" "]
-        id41[temporal representation]
-        id411[pycgm2.exe NEXUS Plots Reaction Temporal ]
-        style id411 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-        
-        id42[Time-Normalized representation]
-        id421[pycgm2.exe NEXUS Plots Reaction Normalized ]
-        style id421 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-    end
-    
-    id43[Comparison]
-    id431[pycgm2.exe NEXUS Plots Reaction Comparison ]
-    style id431 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
+  subgraph Comparison
+    id23[pyCGM2 NEXUS Plots Kinematics/Kinetics/Reaction Comparison]
   end
 
-
-  
-
-
-
-  id0--->SpatioTemporal
-  id0--->MouvementAmbulationProfile
-  id0--->kinematicSub
-  id0--->kineticSub
-  id0--->reactionSub
-
-  id21--command---id211
-  id22--command---id221
-  id23--command---id231
-
-  id31--command---id311
-  id32--command---id321
-  id33--command---id331
-
-  id41--command---id411
-  id42--command---id421
-  id43--command---id431
-
-
-  id01---> id23
-  id01---> id33
-  id01---> id43
-
-  id02---> id22
-  id02---> id32
-  id02---> id42
-
-  linkStyle 0 stroke:#ff0000,stroke-width:2px;
-  linkStyle 1 stroke:#ff0000,stroke-width:2px;    
-  linkStyle 2 stroke:#ff0000,stroke-width:2px;
-  linkStyle 3 stroke:#ff0000,stroke-width:2px;
-  linkStyle 4 stroke:#ff0000,stroke-width:2px;
-
-  
-  linkStyle 14 stroke:#1900ff,stroke-width:2px;
-  linkStyle 15 stroke:#1900ff,stroke-width:2px;
-  linkStyle 16 stroke:#1900ff,stroke-width:2px; 
-
+  id0--->Summary
+  id0--->Temporal
+  id0--->Normalized
+  id02--->Summary
+  id02--->Normalized
+  id01--->Comparison
 {{< /mermaid >}}
 </center>
-</div> 
-
-**To know input arguments** 
- * type `pycgm2.exe NEXUS Plots Kinematics Normalized -h ` 
- * Refer to the [documentation API](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#Plots)
- 
+</div>
 
 
+## Options
 
+- `-ps`, `--pointSuffix`: plot the model outputs with this suffix (all plot commands),
+- `-nd`, `--normativeData`: normative dataset, `Schwartz2008` (default) or `Pinzone2014` (Normalized, Comparison, MAP),
+- `-ndm`, `--normativeDataModality`: `VerySlow`, `Slow`, `Free` (default), `Fast`, `VeryFast` for Schwartz2008, `CentreOne` or `CentreTwo` for Pinzone2014 (Normalized, Comparison, MAP),
+- `-c`, `--consistency`: plot all cycles instead of the mean and standard deviation (Normalized, Comparison).
 
+```bash
+pyCGM2 NEXUS Plots Kinematics Normalized -c -nd Schwartz2008 -ndm Slow
+pyCGM2 NEXUS Plots Kinematics MAP -ps test
+```
 
+All arguments: [argument reference]({{< relref "/NexusQualisys/Vicon Apps/3argumentReferences#plots" >}}) or [API documentation](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#pyCGM2-NEXUS-Plots).

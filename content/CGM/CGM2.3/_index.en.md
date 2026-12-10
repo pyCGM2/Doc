@@ -39,13 +39,13 @@ The original CGM proposed using a wand marker for the sacrum but it is now virtu
 
 The wands help visualise exactly where a marker is being placed and, if wands with ball joint bases are used, allow subtle adjustments of where the centre of the marker lies with respect to the coronal plane of the femur. This is particularly important if the position of these markers is used to directly determine the coronal plane alignemnt of the femure and shank (i.e. if a knee alignment device of some form of functional calibration is not used).
 
-Whilst it would be extremely useful, therefore, to use skin mounted markers only, it does not make sense to simply replace each wand with a single skin mounted marker in approximately the same position. [Peters et al. 2009](http://dx.doi.org/10.1016/j.gaitpost.2008.06.007) have suggested markers palced on the medial and lateral malleoli and on the anterior crest of the tibia that appear to show very little soft tissue artefact and are suitable placements for tibial markers. [Cockroft et al. 2016](http://dx.doi.org/10.1080/10255842.2016.1157865)) suggest that use of a more proximal thigh marker makes model outputs less prone to soft tissue artefact and reasoning similar to that presented in the paper suggests that a marker placed in on the mid-line of the anterior aspect of the thigh is likely to be a good placement as well.
+Whilst it would be extremely useful, therefore, to use skin mounted markers only, it does not make sense to simply replace each wand with a single skin mounted marker in approximately the same position. [Peters et al. 2009](https://doi.org/10.1016/j.gaitpost.2008.06.007) have suggested markers palced on the medial and lateral malleoli and on the anterior crest of the tibia that appear to show very little soft tissue artefact and are suitable placements for tibial markers. [Cockroft et al. 2016](https://doi.org/10.1080/10255842.2016.1157865)) suggest that use of a more proximal thigh marker makes model outputs less prone to soft tissue artefact and reasoning similar to that presented in the paper suggests that a marker placed in on the mid-line of the anterior aspect of the thigh is likely to be a good placement as well.
 
 
 
 ### Marker set
 
-Figure below illustrates the CGM2.3 marker set for one limb only for clarity(adapted from [Peters et al. 2009](http://dx.doi.org/10.1016/j.gaitpost.2008.06.007))
+Figure below illustrates the CGM2.3 marker set for one limb only for clarity(adapted from [Peters et al. 2009](https://doi.org/10.1016/j.gaitpost.2008.06.007))
 
 
 ![cgm23ms](CGM23_markerset.png)

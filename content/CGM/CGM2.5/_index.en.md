@@ -7,9 +7,9 @@ draft: false
 
 ### Proposal
 
-CGM 2.5 uses three markers proposed by [Armand et al. 2014]( http://dx.doi.org/10.1016/j.gaitpost.2013.06.016) (Sternum, T2, T10) to track the thorax which will be linked to the pelvis by a ball joint at the lumbar sacral joint. Testing will be perfromed to quantify the effect this has on how the lower limbs and trunk are tracked.
+CGM 2.5 uses three markers proposed by [Armand et al. 2014](https://doi.org/10.1016/j.gaitpost.2013.06.016) (Sternum, T2, T10) to track the thorax which will be linked to the pelvis by a ball joint at the lumbar sacral joint. Testing will be perfromed to quantify the effect this has on how the lower limbs and trunk are tracked.
 
-The approach of [Eames et al. 1999](http://dx.doi.org/10.1016/S0167-9457%2899%2900022-6) will be used to track the head and arms to give a broad impression of their orientation. Markers will be given a low weighting in the tracking cost function to ensure that tracking these segments has a minimal effect on the tracking of other more important segments.
+The approach of [Eames et al. 1999](https://doi.org/10.1016/S0167-9457%2899%2900022-6) will be used to track the head and arms to give a broad impression of their orientation. Markers will be given a low weighting in the tracking cost function to ensure that tracking these segments has a minimal effect on the tracking of other more important segments.
 
 
 
@@ -18,7 +18,7 @@ The approach of [Eames et al. 1999](http://dx.doi.org/10.1016/S0167-9457%2899%29
 Although many gait analysis services include some sort of analysis of upper body movement as part of their standard analysis there has been much less consistency in which model is used than for the lower limb. No upper body model for clinical gait analysis has been rigorously validated. Applying extra markers accurately to the trunk, head and arms can add extra time to an analysis and is often not justified by the clinical use that is made of the data.
 
 
-![cgm25thorax](CGM2Thorax.png)
+![cgm25thorax](CGM25Thorax.png)
 
 As [Perry](https://books.google.co.uk/books?id=DICTQAAACAAJ&source=gbs_book_other_versions) noted the Head, Arms and Trunk (HAT) can be thought of as a <em>passenger segment</em> and understanding how this is carried by the les or <em>locomotor unit</em> is essential to understand the mechanics of gait. It is not all clear how much detail is required. Given that most of the mass of the upper body is within the trunk it can be assumed that an accurate understanding of this location is essential. The orientation of the head and arms is less important and a general overview of these may be all that is required.
 

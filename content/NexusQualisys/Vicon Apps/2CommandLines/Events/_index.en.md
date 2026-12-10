@@ -9,58 +9,54 @@ weight: 2
 
 
 {{< notice "info" >}}
-Before running any commands, be sure your virtual python environment is activated. 
+Before running any command, activate your pyCGM2 environment (`conda activate pycgm310`) and load the gait trial in Nexus.
 {{< /notice >}}
 
-## Gait event methods
+Three methods detect the foot strikes and foot offs of the trial loaded in Nexus. The events are written in the Nexus time bar: check them, correct them by hand if needed, then save the trial.
 
-### Zeni et al 2008 
+```bash
+pyCGM2 NEXUS Events -h
+```
 
-
-{{< notice "note" >}}
-  Zeni's algorithm is kinematic-based methdo. It requires pelvic markers ( LPSI-RPSI) and foot markers (LHEE, LTOE and  RHEE, RTOE repectively) for detecting foot contacts </br>
-{{< /notice >}}
-
-
-Load the gait Trial, then run the command
-
-  ```bash
-  pyCGM2.exe NEXUS Events Zeni
-  ```
-
-Add ` -h ` to know their input arguments or or refer to the [documentation API](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#Zeni) 
+| Command | Method | Required markers |
+|---|---|---|
+| `pyCGM2 NEXUS Events Zeni` | kinematic ([Zeni et al. 2008](https://doi.org/10.1016/j.gaitpost.2007.07.007)) | LPSI, RPSI, LHEE, LTOE, RHEE, RTOE |
+| `pyCGM2 NEXUS Events Oconnor` | kinematic ([O'Connor et al. 2007](https://doi.org/10.1016/j.gaitpost.2006.05.016)) | LHEE, LTOE, RHEE, RTOE |
+| `pyCGM2 NEXUS Events Intellevent` | deep learning ([Dumphart et al. 2023](https://doi.org/10.1371/journal.pone.0288555)) | LHEE, LTOE, RHEE, RTOE |
 
 
-### Oconnor et al 2007  
+## Zeni
+
+```bash
+pyCGM2 NEXUS Events Zeni
+```
+
+Two arguments shift all detected events by a fixed number of frames, on both sides:
+
+- `-fso`, `--footStrikeOffset`: foot strike offset,
+- `-foo`, `--footOffOffset`: foot off offset.
+
+```bash
+pyCGM2 NEXUS Events Zeni -fso 5
+```
+=> adds 5 frames to every detected foot strike.
 
 
-{{< notice "note" >}}
-  Oconnor's algorithm is kinematic-based method. It requires foot markers (LHEE, LTOE and  RHEE, RTOE repectively) for detecting foot contacts </br>
+## O'Connor
 
-{{< /notice >}}
+```bash
+pyCGM2 NEXUS Events Oconnor
+```
 
-
-Load the gait Trial, then run the command
-
-  ```bash
-  pyCGM2.exe NEXUS Events Oconnor
-  ```
+No argument.
 
 
-### Intellevent -Dumphart et al 2023 - 
+## IntellEvent
 
+```bash
+pyCGM2 NEXUS Events Intellevent
+```
 
-{{< notice "note" >}}
-  Intellevent algorithm is Deep learning based algorithm. It requires foot markers (LHEE, LTOE and  RHEE, RTOE repectively) for detecting foot contacts </br>
+No argument. IntellEvent uses pre-trained deep learning models.
 
-{{< /notice >}}
-
-
-Load the gait Trial, then run the command
-
-  ```bash
-  pyCGM2.exe NEXUS Events Intellevent
-  ```
-
-
-
+API documentation: [Events](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#pyCGM2-NEXUS-Events).

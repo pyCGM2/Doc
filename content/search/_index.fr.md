@@ -1,5 +1,5 @@
 ---
-title: "Search Result"
+title: "Résultats de recherche"
 draft: false
-description : "this is meta description"
+description : ""
 ---

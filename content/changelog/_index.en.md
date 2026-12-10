@@ -8,7 +8,7 @@ draft: false
   Use the contact form to suggest improvements
 {{< /notice >}}
 
-## pyCGM2 4.4.0-rc1 - [july 2025]  
+## pyCGM2 5.0rc2
 
  - [github  page ](https://github.com/pyCGM2/pyCGM2/releases) 
 

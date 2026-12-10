@@ -1,11 +1,11 @@
 - id: search
-  translation: Chercher
+  translation: Rechercher
 
 - id: search_placeholder
-  translation: Cherche ici ...
+  translation: Rechercher ici...
 
 - id: topics
-  translation: Parcourez vos sujets
+  translation: Parcourir les rubriques
 
 - id: first_name
   translation: Prénom
@@ -20,7 +20,7 @@
   translation: Raison du contact
 
 - id: write_message
-  translation: Commencez à écrire à partir d'ici
+  translation: Écrivez votre message ici
 
 - id: send
   translation: Envoyer

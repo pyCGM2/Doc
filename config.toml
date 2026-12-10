@@ -163,6 +163,8 @@ home = "Home"
 # copyright
 copyright = "CC-BY - Content licensed under a Creative Commons Attribution 4.0 International License, except where indicated otherwise."
 cc_image = "images/by.jpg"
+# announcement shown at the top of the home page (markdown, leave empty to hide)
+announcement = "**Important information on the implementation.** Up to now, pyCGM2 has used c3d files as input, read with the BTK library. **pyCGM2 version 5 will be the last version to use this file format.** To follow the FAIR principles of data management, the developments under way are based on the [H6D format](https://www.moveck.com/en/deem#h6d), registered by the company [Moveck](https://www.moveck.com/en)."
 
 
 
@@ -194,20 +196,39 @@ languageCode = "fr-fr"
 weight = 2
 home = "Accueil"
 # copyright
-copyright = "Copyright &copy; 2020 a hugo theme by [themefisher](https://themefisher.com)"
+copyright = "CC-BY - Contenu sous licence Creative Commons Attribution 4.0 International, sauf mention contraire."
+cc_image = "images/by.jpg"
+# annonce affichée en haut de la page d'accueil (markdown, laisser vide pour la masquer)
+announcement = "**Information importante sur l'implémentation.** Jusqu'ici, pyCGM2 utilise les fichiers c3d comme entrée, lus avec la librairie BTK. **La version 5 de pyCGM2 sera la dernière à employer ce format de fichier.** Pour appliquer les principes FAIR de gestion des données, les développements en cours reposent sur le [format H6D](https://www.moveck.com/fr/deem#h6d), déposé par la société [Moveck](https://www.moveck.com/fr)."
+
+# menus (French labels)
+[[Languages.fr.menu.main]]
+name = "Github"
+url = "https://github.com/pyCGM2/pyCGM2"
+weight = 1
+
+[[Languages.fr.menu.main]]
+name = "Équipe"
+url = "team"
+weight = 2
+
+[[Languages.fr.menu.footer]]
+name = "contact"
+url = "contact"
+weight = 1
 
 # banner
 [Languages.fr.banner]
 title = "Documentation du projet CGM2"
-subtitle = "Lorem ipsum dolor amet, consetetur sadiffspscing elitr, diam nonumy invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua At."
+subtitle = ""
 image = "images/banner.jpg"
 
 # call to action
 [Languages.fr.call_to_action]
 enable = true
-title = "Pas de réponses à vos questions"
+title = "Des questions ? Envie de contribuer ?"
 image = "images/cta-illustration.jpg"
-content = "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam <br> nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam"
+content = "pyCGM2, en tant que package open source, vit de vos contributions. N'hésitez pas à nous contacter si vous avez des questions ou souhaitez contribuer."
 
   # call to action button
   [Languages.fr.call_to_action.button]

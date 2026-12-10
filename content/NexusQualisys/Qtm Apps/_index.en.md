@@ -7,151 +7,166 @@ description: ""
 weight: 2
 ---
 
-<div class="alert alert-dismissible alert-danger">
- <p> The major update in pyCGM2 version 4.3 is the removal of Mokka from the processing workflow, which was previously used to refine gait event detection. We now believe that it is better to perform these adjustments directly in QTM. </p>
- <p class="text-danger">Therefore, we recommend manually editing the gait events for each trial.</p>
- <p> While pyCGM2 incorporates the Zeni algorithm for automatic event detection, its implementation in QTM is not optimal. The QTM API operates solely in 32 bits and cannot incorporate pyCGM2, which is developed in 64 bits, as an external library. We will remain vigilant for any changes to the QTM API that could facilitate integrated processing in pyCGM2</p>  
- 
-  <p class="mb-0"></p>
-</div>
+From pyCGM2 5.0, the whole Qualisys workflow runs inside QTM: gait events and gap filling from the **pyCGM2 menu**, then modelling, processing and the Word report from the **CGM2 Full workflow** analysis of the pyCGM2 QTM project.
 
-### The QTM interface
-
-This figure illustrates the QTM user interface and the content of the *start processing* button
-
-![qtmUi](qtmUi.png)
+{{< notice "info" >}}
+This page assumes that the pyCGM2 QTM project is open in QTM, that the pyCGM2 menu is installed and that its Python interpreter is chosen. If not, see [Qualisys QTM installation]({{< relref "/Installation/qualisys qtm" >}}).
+{{< /notice >}}
 
 
-### The QTM-PyCGM2 flowchart
-
-here is the flowchart of pyCGM2-QTM workflow
+### The QTM-pyCGM2 flowchart
 
 <center>
 <figure>
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
-  
-  generate[run *generate session*]
 
-  subgraph events[Gait events]
-    direction LR
-
-    subgraph manual[manual edition]
-      direction TB
-      events1[load a gait trial]
-      events11[add events in the time bar]
-     end
-     events1-->events11
-     
-    subgraph zeni[zeni's detection]
-      direction TB
-      events2[run *Gait Events*]
-      events21[open the QTM terminal]
-      events22[type: setDataPathDATA_PATH_FOLDER]
-      events23[load a gait trial]
-      events24[type: setTrialNameYOUR_TRIAL_NAME]
-      events25[*update Events* from pycgm2 menu]
-    end
-    events2--->events21--->events22--->events23--->events24--->events25
-
-    manual-- or ---zeni
- 
+  subgraph menu[pyCGM2 menu - for each gait trial]
+    direction TB
+    open[open the measurement]
+    gaps[*Gap filling* - optional]
+    events[*Gait events* > Zeni / O'Connor / IntellEvent]
+    check[check the events in the time bar]
+    save[save the measurement]
+    open-->gaps-->events-->check-->save
   end
 
-
-  subgraph cgmprocessing[CGM processing]
-
-    subgraph qtm[QTM start processing menu]
-      direction TB
-      modelling[run *CGM2 Modelling*]
-      processing[run *CGM2 Processing*]
-    
-      modelling--->processing
-    end
-
-
-    subgraph pyCGM2commands[use of a conda console]
-      direction TB
-      modelling2[pyCGM2.exe QTM Modelling]
-      processing2[pyCGM2.exe QTM Processing]
-    end
-
-    modelling2--->processing2
-    style modelling2 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-    style processing2 fill:#000000,stroke:#333,stroke-width:4px,color:#ffffff
-
-    qtm-- or ---pyCGM2commands
+  subgraph workflow[QTM analysis *CGM2 Full workflow*]
+    direction TB
+    generate[Generate Session]
+    modelling[CGM2 Modelling]
+    processing[CGM2 Processing]
+    generate-->modelling-->processing
   end
 
-  generate--->events--->cgmprocessing
+  report[gaitReport.docx in the session folder]
 
-
-  
-
-
-
-
+  menu--->workflow--->report
 {{< /mermaid >}}
 </center>
 
-#### step 1: Generate session
 
-Initiate your session by running the `generate session` command. This action creates the `settings.xml` file and exports C3D files for the selected trials, setting the stage for analysis.
+### The pyCGM2 menu
 
+The **pyCGM2** menu of the QTM menu bar works on the opened measurement. Each command exports the measurement to a c3d file next to the `.qtm` file, runs pyCGM2 with the Python interpreter of your pyCGM2 environment, then writes the result (trajectories or events) back into the opened measurement. Messages are shown in the QTM terminal while pyCGM2 runs; QTM is busy until the command ends.
 
-#### step 2: Gait events
+{{< notice "note" >}}
+The measurement must be saved once before using the menu: the c3d file is written next to the `.qtm` file.
+{{< /notice >}}
 
-To accurately detect gait events, we recommend starting with the first approach:
-
-**Manual Approach:** Manually load each trial, then add gait events by interacting with the timebar. This process involves selecting a specific frame to mark a gait event. Refer to the illustration for guidance.
-
-  ![qtmManualEvents](qtmManualEvents.png)
-
-**Automatic Approach:** Utilize the kinematic-based Zeni method by clicking the Gait Events-Optional button. This executes a pyCGM2 operation across all chosen trials. After completion, follow these steps to update your QTM files:
-
-  * Open the QTM terminal as shown below.
-
-  ![qtmTerminalButton](qtmTerminalButton.png) 
-
-  * Load a single trial into the 3D view.
-
-  * Within the terminal, specify the data path and trial name according to the instructions provided in this image.
-
-  ![qtmTerminalCommands](qtmTerminalCommands.png)
-
-  * From the pyCGM2 menu, select update events to visualize gait events on the timebar.
-
-  ![qtmTimebarWithEvents](qtmTimebarWithEvents.png)
-
-  * Save your QTM file. For subsequent trials, there's no need to reset the data path in the terminal.
+| Menu | Item | What it does |
+|---|---|---|
+| Gap filling | Kalman (all markers) | fills the gaps of all markers with a Kalman filter |
+| | Gloersen (all markers) | fills the gaps of all markers with the Gloersen method |
+| | Rigid body (one marker)... | reconstructs one marker from 3 markers of the same segment, using a static c3d to calibrate the segment |
+| Gait events | Zeni (kinematic) | detects foot strikes and foot offs with the Zeni method |
+| | O'Connor (kinematic) | detects foot strikes and foot offs with the O'Connor method |
+| | IntellEvent (deep learning) | detects foot strikes and foot offs with the IntellEvent models |
+| pyCGM2 | Session overview (c3d files) | shows a table of the processing state of the c3d files of the measurement folder |
+| pyCGM2 | Python interpreter... | chooses the `python.exe` of the pyCGM2 conda environment |
+| pyCGM2 | Open log | opens `pyCGM2-QTM-menu.log`, the log of the menu, in the measurement folder |
 
 
-#### step 3: CGM2 modelling
+#### Gap filling (optional)
 
-You can either: 
+*Gap filling > Kalman (all markers)* and *Gap filling > Gloersen (all markers)* only write the frames that have no sample in QTM: the existing samples are kept.
 
- * Execute the `CGM2 modelling` command from the *Start processing menu* to apply a specific CGM#i model to your trials. Choose the desired CGM model from the CGM2 model selection.
+*Gap filling > Rigid body (one marker)...* asks for:
 
- ![qtmSelectCGM](qtmSelectCGM.png)
+1. the marker to reconstruct,
+2. three markers of the same segment, separated by spaces,
+3. the static c3d file used to calibrate the segment.
 
-or
+Check the filled trajectories, then save the measurement.
 
- * open a conda console, activate your virtual environment and run the command: 
-  
+
+#### Gait events
+
+For each gait trial:
+
+1. open the measurement,
+2. select *Gait events > Zeni (kinematic)*, *Gait events > O'Connor (kinematic)* or *Gait events > IntellEvent (deep learning)*. If the measurement already has events, the menu asks whether to replace them,
+3. check the events in the time bar of QTM (*Left/Right Foot Strike*, *Left/Right Foot Off*) and correct them by hand if needed,
+4. **save the measurement**: the CGM2 workflow reads the events saved in the `.qtm` file.
+
+{{< notice "tip" >}}
+If a command reports anomalies, a warning box gives the path of the log. *Open log* opens it.
+{{< /notice >}}
+
+
+### The CGM2 Full workflow analysis
+
+Once the events of all gait trials are saved, select the session and run the **CGM2 Full workflow** analysis. It chains three analyses, which can also be run one by one:
+
+1. **Generate Session**: exports the session settings and the c3d files of the measurements into the session folder.
+2. **CGM2 Modelling** (`pyCGM2 QTM CGM Modelling`): calibration on the static trial (plus the functional knee calibration for CGM2.6), then fitting of the gait trials. The model is the one set in the *CGM2 Model* field of the session (default: CGM2.3-skinClusters).
+3. **CGM2 Processing** (`pyCGM2 QTM CGM Processing`): gait cycle analysis and Word report (`gaitReport.docx` in the session folder).
+
+The CGM2 Modelling and CGM2 Processing steps run in a command window. If a step fails or detects an anomaly, its command window stays open: read the message, then the log.
+
+
+### Word report
+
+Two fields of the session control the report.
+
+**Create Word report** (default: yes): decides whether CGM2 Processing makes the Word report. With *No*, CGM2 Processing only converts the gait events, e.g. when the report is made with the report generator of QTM.
+
+**Report template** (default: `gaitreport_EN.docxtpl`): the Word template of the report. It is either a full path, or a file name looked for in:
+
+1. the `Templates` folder of the QTM project,
+2. then `pyCGM2/Settings/templates`, which holds:
+   - `gaitreport_EN.docxtpl`: English, no header,
+   - `gaitreport_Nantes.docxtpl`: French, header of the Nantes lab.
+
+To use your own template:
+
+- copy one of the templates into the `Templates` folder of the project under a new name,
+- edit it in Word: header, logo, styles, fixed text,
+- keep the `{{ ... }}` and `{% ... %}` tags: pyCGM2 fills them with the patient, the conditions and the figures,
+- set its name in the *Report template* field of the session (or as its default in `Settings.paf`).
+
+{{< notice "warning" >}}
+A template that is not found is an error: the report is then made with `gaitreport_EN.docxtpl`. The log of the processing gives the template used.
+{{< /notice >}}
+
+
+### Command line
+
+The CGM2 Modelling and CGM2 Processing analyses call the `pyCGM2 QTM` command. You can also run it yourself from the Anaconda Prompt, e.g. to re-run the processing of a session folder already generated by QTM:
+
 ```bash
-pycgm2.exe QTM Modelling
+conda activate pycgm310
+pyCGM2 QTM CGM Modelling --session-path "C:\Data\Patient01\Session01"
+pyCGM2 QTM CGM Processing --session-path "C:\Data\Patient01\Session01" --normative Schwartz2008:Slow --no-open
 ```
 
-#### step 4: CGM2 processing
+| Command | Argument | Default | Description |
+|---|---|---|---|
+| `pyCGM2 QTM CGM Modelling` | `--sessionFile` | `session.xml` | session file exported by QTM |
+| | `--session-path` | current folder (as run by QTM) | session folder |
+| | `--debug` | | logger in debug mode |
+| `pyCGM2 QTM CGM Processing` | `--sessionFile` | `session.xml` | session file exported by QTM |
+| | `--session-path` | current folder (as run by QTM) | session folder |
+| | `--normative` | from the session | normative dataset as `file:modality`, e.g. `Schwartz2008:Free` |
+| | `--template` | *Report template* field of the session | Word template of the report: full path, or file name in the `Templates` folder of the QTM project or of pyCGM2 |
+| | `--no-open` | | do not open the report in Word |
+| | `--debug` | | logger in debug mode |
 
-You can either: 
+The command returns an exit code of 1 when a step fails or detects an anomaly: this is what keeps the command window of QTM open.
 
-* Finalize your analysis by running `CGM2 processing`. This operation not only processes the model outputs but also generates a comprehensive PDF report and exports time-normalized data into a spreadsheet for further analysis.  
+{{< notice "info" >}}
+`pyCGM2 QTM GaitEvents` is an older command detecting gait events from the session file. Use the *Gait events* items of the pyCGM2 menu instead.
+{{< /notice >}}
 
-or
+See the [API documentation](https://pycgm2.github.io/pyCGM2/Apps/qtm.html) for the reference generated from the code.
 
- * open a conda console, activate your virtual environment and run the command: 
-  
-```bash
-pycgm2.exe QTM Processing
-```
+
+### Logs
+
+The logs are written in the session folder:
+
+- `pyCGM2-QTM-CGM2-Modelling.log`: CGM2 Modelling,
+- `pyCGM2-QTM-CGM2-Processing.log`: CGM2 Processing,
+- `pyCGM2-QTM-menu.log`: commands of the pyCGM2 menu (opened with *pyCGM2 > Open log*).
+
+pyCGM2 messages are also shown in the QTM Messages window.

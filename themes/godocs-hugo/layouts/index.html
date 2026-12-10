@@ -2,6 +2,17 @@
 
 {{ $data := index .Site.Data .Site.Language.Lang }}
 
+<!-- announcement (set per language in config.toml: [Languages.xx.params] announcement) -->
+{{ with .Site.Params.announcement }}
+<section class="pt-4">
+  <div class="container">
+    <div class="content">
+      <div class="notices info"><p>{{ . | markdownify }}</p></div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
 <section class="section pb-0">
   <div class="container">
     <div class="row justify-content-between align-items-center">
