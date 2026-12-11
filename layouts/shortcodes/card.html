@@ -1,0 +1,30 @@
+{{- /*
+  One card of a {{< cards >}} grid. Inner text is Markdown.
+  Params: title (required), link (site path such as "/CGM/CGM2.3", an anchor "#id", or a full URL),
+          icon (themify class), num (step number), badge (small label), more (link label, default from page language).
+*/ -}}
+{{- $cols := .Parent.Get "cols" | default "3" -}}
+{{- $fr := eq .Page.Language.Lang "fr" -}}
+{{- $link := .Get "link" -}}
+{{- $href := "" -}}
+{{- with $link -}}
+  {{- if or (hasPrefix . "http") (hasPrefix . "#") -}}{{- $href = . -}}{{- else -}}{{- $href = relref $.Page . -}}{{- end -}}
+{{- end -}}
+<div class="{{ if eq $cols "2" }}col-sm-6{{ else }}col-6 col-md-4{{ end }} mb-3">
+  <div class="card sc-card h-100 position-relative">
+    <div class="card-body">
+      {{- if or (.Get "icon") (.Get "num") (.Get "badge") }}
+      <div class="sc-head">
+        {{- with .Get "num" }}<span class="sc-num">{{ . }}</span>{{ end }}
+        {{- with .Get "icon" }}<i class="sc-ico {{ . }}"></i>{{ end }}
+        {{- with .Get "badge" }}<span class="sc-badge">{{ . }}</span>{{ end }}
+      </div>
+      {{- end }}
+      <h3 class="card-title h6">{{ .Get "title" | markdownify }}</h3>
+      <div class="card-text">{{ .Inner | markdownify }}</div>
+      {{- with $href }}
+      <a class="stretched-link small" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener"{{ end }}>{{ $.Get "more" | default (cond $fr "Lire" "Read") }} <i class="ti-arrow-right"></i></a>
+      {{- end }}
+    </div>
+  </div>
+</div>

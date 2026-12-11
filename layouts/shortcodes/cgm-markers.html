@@ -1,0 +1,31 @@
+{{- /*
+  Notes shared by every CGM model page, under the marker set figure.
+  Usage: {{< cgm-markers >}}            optional-marker note + palpation link
+         {{< cgm-markers kad="true" >}} same, plus the wand/KAD calibration note
+  Text follows the page language (fr, otherwise en).
+*/ -}}
+{{- $fr := eq .Page.Language.Lang "fr" -}}
+{{- $palpation := relref .Page "Ressources/Palpation" -}}
+<div class="notices note"><p>
+{{- if $fr -}}
+Un <em>marqueur optionnel</em> sert à améliorer le suivi et la labellisation : il n'intervient dans aucun calcul biomécanique. Le marqueur RBAK n'a pas d'équivalent à gauche ; il aide l'autolabelling à distinguer le côté gauche du côté droit.
+{{- else -}}
+An <em>optional marker</em> is used to improve the tracking-labelling process: it does not take part in any biomechanical calculation. RBAK has no equivalent on the left side; it helps the autolabelling to tell the left side from the right.
+{{- end -}}
+</p></div>
+{{- if eq (.Get "kad") "true" }}
+<div class="notices info"><p>
+{{- if $fr -}}
+La calibration peut aussi être réalisée avec le traitement natif (la baguette définit le plan frontal) ou avec le KAD.
+{{- else -}}
+Calibration can also be performed with either the native processing (i.e. the wand defines the coronal plane) or a KAD.
+{{- end -}}
+</p></div>
+{{- end }}
+<p>
+{{- if $fr -}}
+&#128073; Consultez notre <a href="{{ $palpation }}">guide de palpation</a> pour vous aider à placer les marqueurs.
+{{- else -}}
+&#128073; Check out our <a href="{{ $palpation }}">palpation guidelines</a> for help with marker placement.
+{{- end -}}
+</p>

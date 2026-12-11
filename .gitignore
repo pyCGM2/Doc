@@ -1,2 +1,9 @@
 *.mp4
 imageBuilder.pptx
+
+# Hugo / local tooling
+.hugo_build.lock
+resources/
+public/
+.vscode/
+.claude/

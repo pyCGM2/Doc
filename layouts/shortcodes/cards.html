@@ -1,0 +1,21 @@
+{{- /*
+  Grid of small cards. Wraps {{< card >}} items.
+  Usage:
+    {{< cards cols="3" >}}
+      {{< card title="CGM" link="/NexusQualisys/Vicon Apps/2CommandLines/CGM" icon="ti-layers" badge="Nexus" num="1" more="Read" >}}Short text.{{< /card >}}
+    {{< /cards >}}
+  cols: cards per row on wide screens, 2 or 3 (default 3). Two per row on small screens.
+*/ -}}
+<style>
+.sc-card .card-body{padding:1rem 1.1rem}
+.sc-card .sc-head{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.sc-card i.sc-ico{font-size:1.35rem;color:#FF0043}
+.sc-card .sc-num{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;background:#FF0043;color:#fff;font-weight:600;font-size:.85rem}
+.sc-card .sc-badge{display:inline-block;white-space:normal;line-height:1.3;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:.1rem .5rem;border-radius:1rem;background:#f4f4f6;color:#5c5c77}
+.sc-card .card-title{margin:.45rem 0 .3rem}
+.sc-card .card-text{font-size:.86em;line-height:1.45;margin-bottom:.5rem}
+.sc-card .card-text p{margin:0}
+.sc-card .card-text a{position:relative;z-index:2}
+.sc-card a.stretched-link::after{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;content:""}
+</style>
+<div class="row mt-3 mb-2">{{ .Inner }}</div>

@@ -1,0 +1,18 @@
+{{- /*
+  Centered figure with optional caption and link.
+  Usage: {{< fig src="image.png" width="200" alt="…" caption="Markdown text" link="https://…" >}}
+  Only src is required. Images are page-bundle files referenced by relative name.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- $width := .Get "width" -}}
+{{- $alt := .Get "alt" | default (.Get "caption" | plainify) -}}
+{{- $caption := .Get "caption" -}}
+{{- $link := .Get "link" -}}
+<figure style="text-align:center;margin:1.75rem auto;">
+  {{- if $link }}<a href="{{ $link }}" target="_blank" rel="noopener">{{ end -}}
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy"{{ with $width }} width="{{ . }}"{{ end }} style="max-width:100%;height:auto;display:inline-block;">
+  {{- if $link }}</a>{{ end -}}
+  {{- with $caption }}
+  <figcaption style="font-size:0.85em;color:#6c757d;font-style:italic;margin-top:0.5rem;">{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

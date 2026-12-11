@@ -1,0 +1,33 @@
+{{- /*
+  Progress bar for the Installation pages.
+  Usage: {{< install-steps current="1" >}}  (1 = Python, 2 = pyCGM2, 3 = Nexus / QTM)
+  Labels follow the page language (fr, otherwise en).
+*/ -}}
+{{- $fr := eq .Page.Language.Lang "fr" -}}
+{{- $cur := int (.Get "current") -}}
+{{- $steps := slice
+  (dict "n" 1 "label" (cond $fr "Installer Python" "Set up Python") "links" (slice (dict "t" "" "p" "/Installation/setup python")))
+  (dict "n" 2 "label" (cond $fr "Installer pyCGM2" "Install pyCGM2") "links" (slice (dict "t" "" "p" "/Installation/pycgm2_installation")))
+  (dict "n" 3 "label" "" "links" (slice (dict "t" "Vicon Nexus" "p" "/Installation/vicon nexus") (dict "t" "Qualisys QTM" "p" "/Installation/qualisys qtm")))
+-}}
+<style>
+.install-steps{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 1.75rem;font-size:.85em}
+.install-steps .step{display:flex;align-items:center;gap:.45rem;padding:.35rem .75rem;border-radius:2rem;background:#f4f4f6;color:#5c5c77}
+.install-steps .step a{color:inherit}
+.install-steps .num{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;font-weight:600}
+.install-steps .step.done .num{background:#d3f9d8;color:#2b8a3e}
+.install-steps .step.current{background:#FF0043;color:#fff;font-weight:600}
+.install-steps .step.current .num{color:#FF0043}
+.install-steps .sep{color:#c1c1cc}
+</style>
+<nav class="install-steps" aria-label="{{ cond $fr "Étapes d'installation" "Installation steps" }}">
+{{- range $i, $s := $steps }}
+  {{- if $i }}<span class="sep">&rarr;</span>{{ end }}
+  {{- $state := cond (eq $s.n $cur) "current" (cond (lt $s.n $cur) "done" "") }}
+  <span class="step {{ $state }}"{{ if eq $s.n $cur }} aria-current="step"{{ end }}>
+    <span class="num">{{ if eq $state "done" }}&#10003;{{ else }}{{ $s.n }}{{ end }}</span>
+    {{- if $s.label }}<a href="{{ relref $.Page (index $s.links 0).p }}">{{ $s.label }}</a>
+    {{- else }}{{ range $j, $l := $s.links }}{{ if $j }}&nbsp;/&nbsp;{{ end }}<a href="{{ relref $.Page $l.p }}">{{ $l.t }}</a>{{ end }}{{ end }}
+  </span>
+{{- end }}
+</nav>

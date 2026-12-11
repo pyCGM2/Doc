@@ -1,0 +1,34 @@
+{{- /*
+  Anthropometric parameters shared by every CGM model page, as two tables.
+  Usage: {{< cgm-anthropometrics >}}   (text follows the page language: fr, otherwise en)
+*/ -}}
+{{- $fr := eq .Page.Language.Lang "fr" -}}
+{{- $required := slice
+  (slice "Bodymass" "Patient mass." "Masse du patient.")
+  (slice "Height" "Patient height." "Taille du patient.")
+  (slice "Leg length" "Full leg length, measured between the ASIS marker and the medial malleolus, via the knee joint. Measure with patient standing, if possible. If the patient is standing in the crouch position, this measurement is NOT the shortest distance between the ASIS and medial malleoli, but rather the measure of the skeletal leg length." "Longueur totale du membre inférieur, mesurée de l'EIAS à la malléole médiale en passant par le genou. Mesurer le patient debout si possible. Si le patient se tient en flexion (<em>crouch</em>), cette mesure n'est PAS la plus courte distance entre l'EIAS et la malléole médiale, mais la longueur squelettique du membre.")
+  (slice "Knee Width" "The medio-lateral width of the knee across the line of the knee axis. Measure with patient standing, if possible." "Largeur médio-latérale du genou le long de l'axe du genou. Mesurer le patient debout si possible.")
+  (slice "Ankle Width" "The medio-lateral distance across the malleoli. Measure with patient standing, if possible." "Distance médio-latérale entre les malléoles. Mesurer le patient debout si possible.")
+  (slice "Sole Thickness" "The difference in the thickness of the sole at the toe and the heel. A positive sole delta indicates that the patient's heel is raised compared with the toe." "Différence d'épaisseur de semelle entre l'orteil et le talon. Une valeur positive indique que le talon du patient est surélevé par rapport à l'orteil.")
+  (slice "Elbow Width" "Width of elbow along flexion axis (roughly between the medial and lateral epicondyles of the humerus)." "Largeur du coude le long de l'axe de flexion (approximativement entre les épicondyles médial et latéral de l'humérus).")
+  (slice "Wrist Width" "Anterior/posterior thickness of wrist at position where wrist marker bar is attached." "Épaisseur antéro-postérieure du poignet à l'endroit où est fixée la barre de marqueurs du poignet.")
+  (slice "Shoulder Offset" "Vertical offset from the base of the acromion marker to shoulder joint centre." "Décalage vertical entre la base du marqueur de l'acromion et le centre articulaire de l'épaule.")
+  (slice "Hand Thickness" "Anterior/posterior thickness between the dorsum and palmar surfaces of the hand." "Épaisseur antéro-postérieure entre les faces dorsale et palmaire de la main.")
+-}}
+{{- $optional := slice
+  (slice "Inter-ASIS distance" "ASIS-ASIS distance is the distance between the left ASIS and right ASIS. This measurement is only needed when markers cannot be placed directly on the ASIS, for example, in obese patients." "Distance entre l'EIAS gauche et l'EIAS droite. Cette mesure n'est nécessaire que si les marqueurs ne peuvent pas être placés directement sur les EIAS, par exemple chez les patients obèses.")
+  (slice "ASIS-Trochanter Distance" "ASIS-greater trochanter distance is the vertical distance, in the sagittal plane, between the ASIS and greater trochanter when the patient is lying supine. Measure this distance with the femur rotated such that the greater trochanter is positioned as lateral as possible." "Distance verticale, dans le plan sagittal, entre l'EIAS et le grand trochanter, patient allongé sur le dos. La mesurer avec le fémur tourné de façon à placer le grand trochanter le plus latéralement possible.")
+  (slice "Tibial Torsion" "The angle between the knee flexion and the ankle dorsi-plantar axes. The ankle is usually externally rotated with respect to the knee flexion axis. If you are using a KAD, and the medial malleoli markers are attached to the patient, Plug-in Gait calculates the tibial torsion automatically." "Angle entre l'axe de flexion du genou et l'axe de flexion dorsale/plantaire de la cheville. La cheville est en général en rotation externe par rapport à l'axe de flexion du genou. Si vous utilisez un KAD et que les marqueurs des malléoles médiales sont posés, Plug-in Gait calcule automatiquement la torsion tibiale.")
+-}}
+{{- $groups := slice (slice (cond $fr "Obligatoires" "Required") $required) (slice (cond $fr "Optionnels" "Optional") $optional) -}}
+{{- range $groups }}
+<p style="margin:1.5rem 0 0.5rem;"><strong>{{ index . 0 }}</strong></p>
+<table class="table table-sm">
+  <thead><tr><th style="width:28%;">{{ cond $fr "Paramètre" "Parameter" }}</th><th>Description</th></tr></thead>
+  <tbody>
+  {{- range index . 1 }}
+    <tr><td><strong>{{ index . 0 }}</strong></td><td>{{ (index . (cond $fr 2 1)) | safeHTML }}</td></tr>
+  {{- end }}
+  </tbody>
+</table>
+{{- end }}
