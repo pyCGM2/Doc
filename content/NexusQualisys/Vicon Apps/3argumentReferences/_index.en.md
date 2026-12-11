@@ -15,8 +15,16 @@ This page lists the arguments of the `pyCGM2 NEXUS` commands of pyCGM2 5.0rc2. T
 
 Add `-h` to any command to display its arguments (e.g. `pyCGM2 NEXUS CGM2.3 Fitting -h`).
 
-Arguments without a value (flags) are noted *flag*. When no default is given, the value comes from the setting file of the model (see the [FAQ]({{< ref "FAQ" >}})).
+Arguments without a value (flags) are noted *flag*. When no default is given, the value comes from the setting file of the model (see the [FAQ]({{< relref "/faq/2.technical/3.cgmDefaultSettings" >}})).
 
+
+{{< cards >}}
+{{< card icon="ti-layers" title="CGM" link="#cgm" more="Go" >}}Calibration, Fitting, CGM2.6.{{< /card >}}
+{{< card icon="ti-flag-alt" title="Events" link="#events" more="Go" >}}Zeni, Oconnor, Intellevent.{{< /card >}}
+{{< card icon="ti-paint-bucket" title="Gaps" link="#gaps" more="Go" >}}Kalman, Gloersen, Rigid.{{< /card >}}
+{{< card icon="ti-bar-chart" title="Plots" link="#plots" more="Go" >}}Temporal, normalized, comparison, STP, MAP, EMG.{{< /card >}}
+{{< card icon="ti-more-alt" title="Other commands" link="#other-commands" more="Go" >}}System DeviceDetails.{{< /card >}}
+{{< /cards >}}
 
 ## CGM
 

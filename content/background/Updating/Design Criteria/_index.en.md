@@ -5,8 +5,11 @@ weight: 1
 draft: false
 ---
 
+{{< notice "info" >}}
+**In short** – Nine criteria guide CGM2: preserve the strengths of the original model while fixing its weaknesses, and stay simple, reproducible, validated, transparent and backward compatible.
+{{< /notice >}}
 
-The overall philosophy of the CMG 2.i project is to develop a model that preserves the strengths of the original model while addressing its weaknesses.
+The overall philosophy of the CGM 2.i project is to develop a model that preserves the strengths of the original model while addressing its weaknesses.
 
 Nine *design criteria* have been formulated. The new model should:
 

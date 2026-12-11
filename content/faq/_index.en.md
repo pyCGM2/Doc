@@ -8,6 +8,20 @@ type : "docs"
 weight: 10
 ---
 
+Quick answers to the most common questions about pyCGM2, in two groups.
 
- 
-This FAQ page is designed to answer your most common questions about our software. It provides quick, accessible solutions and information to help you navigate and use the library with ease.
+## General questions
+
+{{< cards cols="2" >}}
+{{< card icon="ti-quote-left" title="How to cite pyCGM2" link="/faq/1.general/1.citePyCGM2" badge="General" >}}The references to give in your publications.{{< /card >}}
+{{< card icon="ti-help-alt" title="How to get help or report a problem" link="/faq/1.general/2.getHelp" badge="General" >}}Known issues, GitHub issues.{{< /card >}}
+{{< /cards >}}
+
+## Technical questions
+
+{{< cards cols="2" >}}
+{{< card icon="ti-folder" title="How to find my conda path" link="/faq/2.technical/1.condaPath" badge="Conda" >}}Where Miniconda and your environments are installed.{{< /card >}}
+{{< card icon="ti-control-play" title="Run a pyCGM2 command as a Nexus pipeline operation" link="/faq/2.technical/2.nexusOperationPipeline" badge="Vicon Nexus" >}}Configure a *Run Python Operation* in your own pipeline.{{< /card >}}
+{{< card icon="ti-settings" title="Change the default CGM settings" link="/faq/2.technical/3.cgmDefaultSettings" badge="Settings" >}}For one session, or for all of them.{{< /card >}}
+{{< card icon="ti-pulse" title="Change the default EMG configuration" link="/faq/2.technical/4.emgSettings" badge="Settings" >}}Map your EMG channels to the right muscles.{{< /card >}}
+{{< /cards >}}

@@ -7,9 +7,11 @@ description: ""
 weight: 2
 ---
 
+{{< install-steps current="2" >}}
+
 {{< notice "info" >}}
-  pyCGM2 5.0 supports **python 3.10 and python 3.11**.  
-  Development and tests use Python 3.10.
+pyCGM2 5.0 supports **python 3.10 and python 3.11**.  
+Development and tests use Python 3.10.
 {{< /notice >}}
 
 You can install pyCGM2 in two different ways, depending on your needs:
@@ -20,10 +22,10 @@ You can install pyCGM2 in two different ways, depending on your needs:
 - **Developer mode:**  
   Choose this option if you plan to contribute to pyCGM2 or need to make changes to the source code. You will download the source code and install pyCGM2 in "editable" mode, so any changes you make are immediately reflected.
 
-Select the option below that best fits your use case and follow its steps.
+Select the tab that best fits your use case and follow its steps.
 
-
-### User mode
+{{< tabs >}}
+{{% tab "User mode" %}}
 
 To install pyCGM2 as a regular user, follow these steps:
 
@@ -54,11 +56,10 @@ After installation, pyCGM2 will be available in your environment.
 You can find the installed package in:  
 `PATH_TO_MINICONDA\envs\pycgm310\Lib\site-packages`
 
-**Tip:**  
-Using a virtual environment helps keep your Python projects organized and avoids conflicts.
+💡 **Tip:** Using a virtual environment helps keep your Python projects organized and avoids conflicts.
 
-
-### Developer mode
+{{% /tab %}}
+{{% tab "Developer mode" %}}
 
 If you want to contribute to pyCGM2 or make changes to its source code, follow these steps to install pyCGM2 in developer mode:
 
@@ -112,11 +113,12 @@ Do not forget `--no-deps`. The dependencies of pyCGM2 come from conda only (`env
 If you move or rename the pyCGM2 package folder after installation, it will no longer be found by Python.
 {{< /notice >}}
 
+{{% /tab %}}
+{{< /tabs >}}
 
 ### Optional configuration
 
 Some optional paths (moveck, flow gait-lab folder, test data) are read from a `pyCGM2/.env` file. You only need it if you use these features: a missing moveck path only gives a warning.
-
 
 ### Next step
 

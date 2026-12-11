@@ -8,4 +8,9 @@ type : "docs"
 weight: 9
 ---
 
+Technical notes and tutorials around pyCGM2, written by the pyCGM2 team and its contributors.
 
+{{< cards cols="2" >}}
+{{< card icon="ti-plug" title="Working with Vicon Nexus and BTK" link="/blog/nexusBtk" badge="December 2026 · Fabien Leboeuf" >}}Pull a Nexus trial into a BTK acquisition, add a new point, and push it back to Nexus.{{< /card >}}
+{{< card icon="ti-paint-bucket" title="Kalman gap filling theory" link="/blog/KalmanGapTheory" badge="October 2018 · Mickael Burke" >}}How MoGapFill estimates missing marker positions, and when to use it.{{< /card >}}
+{{< /cards >}}

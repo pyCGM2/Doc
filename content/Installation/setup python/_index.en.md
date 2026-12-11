@@ -7,27 +7,31 @@ description: ""
 weight: 1
 ---
 
-{{< notice "info" >}}
-  pyCGM2 5.0 requires **python 3.10 or python 3.11** and runs on **Microsoft Windows**.
-{{< /notice >}}
+{{< install-steps current="1" >}}
 
+{{< notice "info" >}}
+pyCGM2 5.0 requires **python 3.10 or python 3.11** and runs on **Microsoft Windows**.
+{{< /notice >}}
 
 First, we recommend installing the **Miniconda** python distribution. A conda environment is **required**: pyCGM2 depends on btk and OpenSim, which are distributed through conda. You will create this environment on the [next page]({{< relref "/Installation/pycgm2_installation" >}}).
 
-
 ## Miniconda installation
 
-* go to miniconda [download page](https://docs.conda.io/en/latest/miniconda.html)
-* download one of the last 64 bits windows python 3
-![miniconda](miniconda-installation.jpg)
+1. Go to the Miniconda [download page](https://docs.conda.io/en/latest/miniconda.html).
+2. Download one of the latest 64-bit Windows Python 3 installers.
 
-* run the downloaded file and follow installation with default argument.  
+   {{< fig src="miniconda-installation.jpg" alt="Miniconda download page" caption="The Miniconda download page." >}}
 
-Once installed, you will see **the Anaconda-64 bits** in your start menu. This directory contains the **anaconda prompt (miniconda)** which will be used to run our python scripts.
+3. Run the downloaded file and follow the installation with the default options.
 
-![minicondaConsole](anacondaConsole.png)
+Once installed, you will see **Anaconda (64-bit)** in your Start menu. This directory contains the **anaconda prompt (miniconda)** which will be used to run our python scripts.
 
+{{< fig src="anacondaConsole.png" alt="Anaconda Prompt in the Start menu" caption="The Anaconda Prompt (miniconda) in the Start menu." >}}
 
-## some python readings 
+## Learning Python
 
- * [learning python for biomechanics](https://kineticstoolkit.uqam.ca/doc/python_intro.html) written by Felix Chenier (UQAM, Montréal)
+- [learning python for biomechanics](https://kineticstoolkit.uqam.ca/doc/python_intro.html) written by Félix Chénier (UQAM, Montréal).
+
+## Next step
+
+➡️ [Install pyCGM2]({{< relref "/Installation/pycgm2_installation" >}}).

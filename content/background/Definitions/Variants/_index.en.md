@@ -1,25 +1,26 @@
 ---
 title: "Variants"
 date: 2018-12-29T11:02:05+06:00
-description: "this is meta description"
-weight: 4
+description: ""
+weight: 5
 ---
+
+{{< notice "info" >}}
+**In short** – Over the years, centres have adapted the CGM in many ways – KAD, medial markers, dynamic knee calibration, 3D foot, foot-flat options… Few of these variants have been formally described or validated.
+{{< /notice >}}
 
 A number of different groups have suggested a range of variants to the CGM although few of them have been formally described or validated in the academic literature.
 
-### Knee Alignment Device.
+### Knee Alignment Device
 
-Implementation of the original model assumed that the thigh and tibial wands could be placed accurately which proved extremely difficult in practice. To overcame this an alignment jig was developed that could be applied to the patient's knees in standing in such a way that a wand protruding laterally (the yellow arrow superimposed on the figure below) runs parallel to the knee joint axis.
+Implementation of the original model assumed that the thigh and tibial wands could be placed accurately which proved extremely difficult in practice. To overcome this an alignment jig was developed that could be applied to the patient's knees in standing in such a way that a wand protruding laterally (the yellow arrow superimposed on the figure below) runs parallel to the knee joint axis.
 
-<center>
-<img src="KAD.png" alt="" width="200">
-</center>
+{{< fig src="KAD.png" width="200" >}}
 
 If the KAD is found then a number of offsets can be calculated from data collected during a static calibration trial and then applied to the model for all subsequent walking trials.
 
-- The **femur rotation offset** specifies by what angle the femur wand marker likes out of the coronal plane of the femur.
+- The **femur rotation offset** specifies by what angle the femur wand marker lies out of the coronal plane of the femur.
 - The **shank rotation offset** specifies by what angle the tibia wand marker lies out of the coronal plane of the tibia. In order to work this out, however, the system needs to know how much **tibial torsion** is present (the angle between knee joint axis and ankle joint axis projected onto the transverse plane of the tibia). This is measured as part of a brief physical examination conducted before the session.
-
 
 ### Medial epicondyle and malleolar markers
 
@@ -29,11 +30,11 @@ Some centres already using the KAD used it to define the knee joint axis and a m
 
 ### Dynamic knee calibration
 
-An alternative to the KAD is presented by analysing how the knee moves in a dynamic calibration trial to determine the location of the physiological knee joint axis. [Baker et al. 1999](https://doi.org/10.1016/S0167-9457%2899%2900027-5) proposed finding the axis thigh rotation offset that minimises the variance of the knee ab/adduction curve using a technique he called DynaKAD. A range of other, more sophisiticated techniques have since been suggested (e.g. [Schwartz and Rozumalski, 2005](https://doi.org/10.1016/j.jbiomech.2004.03.009); [Ehrig et al.](https://doi.org/10.1016/j.jbiomech.2006.10.026)). Recent validation studies suggest that DynaKAD gives the closest agreement to both ultrasound ([Passmore and Sangeux, 2016](https://doi.org/10.1016/j.gaitpost.2016.02.006)) and low does biplanar radiographic measures of anatomical knee joint axis ([Sauret et al. 2016](https://doi.org/10.1016/j.jbiomech.2006.10.026)).
+An alternative to the KAD is presented by analysing how the knee moves in a dynamic calibration trial to determine the location of the physiological knee joint axis. [Baker et al. 1999](https://doi.org/10.1016/S0167-9457%2899%2900027-5) proposed finding the axis thigh rotation offset that minimises the variance of the knee ab/adduction curve using a technique he called DynaKAD. A range of other, more sophisticated techniques have since been suggested (e.g. [Schwartz and Rozumalski, 2005](https://doi.org/10.1016/j.jbiomech.2004.03.009); [Ehrig et al.](https://doi.org/10.1016/j.jbiomech.2006.10.026)). Recent validation studies suggest that DynaKAD gives the closest agreement to both ultrasound ([Passmore and Sangeux, 2016](https://doi.org/10.1016/j.gaitpost.2016.02.006)) and low dose biplanar radiographic measures of anatomical knee joint axis ([Sauret et al. 2016](https://doi.org/10.1016/j.gaitpost.2016.09.008)).
 
 ### Pelvic width from ASIS markers
 
-As originally described pelvic width (the distance from one ASIS landmark to the other) was measured on physical examination. An alternative is to measure the distance beween the corresponding markers. The accuracy of this process clearly depends on the accuracy of marker placement.
+As originally described pelvic width (the distance from one ASIS landmark to the other) was measured on physical examination. An alternative is to measure the distance between the corresponding markers. The accuracy of this process clearly depends on the accuracy of marker placement.
 
 ### Three dimensional foot segment
 

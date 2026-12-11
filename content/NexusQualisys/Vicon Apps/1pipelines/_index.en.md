@@ -7,16 +7,13 @@ description: ""
 weight: 1
 ---
 
-![nexusAdvancedPipeline](nexus-pipelineAdvanced.png)
+{{< fig src="nexus-pipelineAdvanced.png" alt="pyCGM2 pipeline in Nexus" caption="The pre-configured pyCGM2 pipeline and the fields of a pyCGM2 operation." >}}
 
 ### Overview
 
-`pyCGM2-generate_pyCGM2_Nexus` (or `pyCGM2 NEXUS Install Pipelines`) writes two pipelines in `C:\Users\Public\Documents\Vicon\Nexus2.x\Configurations\Pipelines`:
+`pyCGM2-generate_pyCGM2_Nexus` (or `pyCGM2 NEXUS Install Pipelines`) writes the pipeline `pyCGM2-<environment>-CGM23.Pipeline`, described on this page, in `C:\Users\Public\Documents\Vicon\Nexus2.x\Configurations\Pipelines`.
 
-- `pyCGM2-<environment>-CGM23.Pipeline`: the CGM2.3 pipeline described on this page,
-- `pyCGM2-FLOW-<environment>-CGM23.Pipeline`: the operations of the flow workflow (`FLOW Edit`, `FLOW Prepare`, `FLOW Populate`, `FLOW Report`).
-
-`<environment>` is the name of the conda environment that was active when the pipelines were generated. Every pyCGM2 operation of the pipeline runs in this environment. For the import into Nexus, see the [installation instructions]({{< relref "/Installation/vicon nexus" >}}).
+`<environment>` is the name of the conda environment that was active when the pipeline was generated. Every pyCGM2 operation of the pipeline runs in this environment. For the import into Nexus, see the [installation instructions]({{< relref "/Installation/vicon nexus" >}}).
 
 {{< notice "tip" >}}
 After updating pyCGM2 or creating another environment, run `pyCGM2-generate_pyCGM2_Nexus` again from the new environment and re-import the pipeline.

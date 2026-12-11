@@ -46,8 +46,8 @@ Except the *Temporal* plots, all commands need gait events (see [Events]({{< rel
 - **Comparison** plots use **two** trials marked in Eclipse.
 
 <div style="max-height: 800px; overflow-y: auto;">
-<center>
-<figure>
+<div style="text-align:center;margin:1.5rem 0;">
+
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
   id0[gait trial loaded in Nexus, with model outputs and events]
@@ -78,7 +78,8 @@ flowchart LR
   id02--->Normalized
   id01--->Comparison
 {{< /mermaid >}}
-</center>
+
+</div>
 </div>
 
 

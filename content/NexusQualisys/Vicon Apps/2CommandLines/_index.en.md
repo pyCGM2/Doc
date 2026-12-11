@@ -7,11 +7,18 @@ description: ""
 weight: 2
 ---
 
-
 The command line runs the same operations as the Nexus pipeline. It is convenient to test options, to process a trial step by step, or to automate a workflow.
 
 The commands act on the trial **loaded in Nexus** and on the **active subject**: Nexus must be open.
 
+{{< cards >}}
+{{< card icon="ti-layers" title="CGM" link="/NexusQualisys/Vicon Apps/2CommandLines/CGM" >}}Calibrate and fit the CGM1.0 to CGM2.6.{{< /card >}}
+{{< card icon="ti-flag-alt" title="Events" link="/NexusQualisys/Vicon Apps/2CommandLines/Events" >}}Detect foot strikes and foot offs.{{< /card >}}
+{{< card icon="ti-paint-bucket" title="Gaps filling" link="/NexusQualisys/Vicon Apps/2CommandLines/Gaps" >}}Fill the gaps of marker trajectories.{{< /card >}}
+{{< card icon="ti-bar-chart" title="Gait Plots" link="/NexusQualisys/Vicon Apps/2CommandLines/Gait Plots" >}}Kinematics, kinetics, STP, MAP.{{< /card >}}
+{{< card icon="ti-pulse" title="EMG" link="/NexusQualisys/Vicon Apps/2CommandLines/EMG" >}}Temporal, normalized and compared EMG.{{< /card >}}
+{{< card icon="ti-list" title="Argument reference" link="/NexusQualisys/Vicon Apps/3argumentReferences" >}}The arguments of every command.{{< /card >}}
+{{< /cards >}}
 
 ## Getting started
 
@@ -35,9 +42,6 @@ The video below shows these steps. It was recorded with an earlier version, whic
 
 {{< youtube tOKeB5vLhe4 >}}
 
-</br>
-
-
 ## Commands
 
 To list the commands for Nexus, type:
@@ -56,6 +60,5 @@ pyCGM2 NEXUS -h
 | `Plots EMG` | `Temporal`, `Normalized`, `Comparison` | [EMG]({{< relref "EMG" >}}) |
 | `System` | `DeviceDetails` | shows the devices of the Nexus trial |
 | `Install` | `Pipelines` | writes the pyCGM2 Nexus pipelines again (same as `pyCGM2-generate_pyCGM2_Nexus`) |
-| `Pipe` | `Import` | imports the trial into a pipe database (`-s` for a static trial) |
 
 Add `-h` to any command to list its arguments, e.g. `pyCGM2 NEXUS CGM2.3 Fitting -h`. All arguments are gathered on the [argument reference page]({{< relref "../3argumentReferences" >}}) and in the [API documentation](https://pycgm2.github.io/pyCGM2/Apps/nexus.html).

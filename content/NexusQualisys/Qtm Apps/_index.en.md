@@ -13,11 +13,17 @@ From pyCGM2 5.0, the whole Qualisys workflow runs inside QTM: gait events and ga
 This page assumes that the pyCGM2 QTM project is open in QTM, that the pyCGM2 menu is installed and that its Python interpreter is chosen. If not, see [Qualisys QTM installation]({{< relref "/Installation/qualisys qtm" >}}).
 {{< /notice >}}
 
+{{< cards >}}
+{{< card num="1" title="The pyCGM2 menu" link="#the-pycgm2-menu" badge="Each gait trial" more="Go" >}}Gap filling and gait events on the opened measurement.{{< /card >}}
+{{< card num="2" title="CGM2 Full workflow" link="#the-cgm2-full-workflow-analysis" badge="Whole session" more="Go" >}}Generate Session, CGM2 Modelling, CGM2 Processing.{{< /card >}}
+{{< card num="3" title="Word report" link="#word-report" badge="Output" more="Go" >}}`gaitReport.docx` and your own templates.{{< /card >}}
+{{< /cards >}}
+
 
 ### The QTM-pyCGM2 flowchart
 
-<center>
-<figure>
+<div style="text-align:center;margin:1.5rem 0;">
+
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
 
@@ -43,7 +49,8 @@ flowchart LR
 
   menu--->workflow--->report
 {{< /mermaid >}}
-</center>
+
+</div>
 
 
 ### The pyCGM2 menu

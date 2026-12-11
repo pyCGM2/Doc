@@ -5,6 +5,9 @@ weight: 2
 draft: false
 ---
 
+{{< notice "info" >}}
+**In short** – CGM2 must stay recognisably the CGM (same segment definitions, three rotations per joint) while introducing better hip joint centres, less STA-prone markers, inverse kinematics, open-source code and separate calibration and tracking markers.
+{{< /notice >}}
 
 ### Backward compatibility and future proofing
 
@@ -12,7 +15,7 @@ Although backwards compatibility is listed above as the eighth criteria, ensurin
 
 The primary case for this being a development of the CGM (rather than a development of a new model) will be that the anatomical definition of lower limb segment co-ordinate systems and the model degrees of freedom (three rotation per joint) will be preserved. A two segment foot will be introduced in such a way that the hind-foot is similar to the existing foot and a new forefoot segment will be introduced that is similar to that of the [Oxford Foot Model](https://doi.org/10.1016/S0021-9290%2801%2900101-4).
 
-Despite preserving the overall structure of the model some discrepancies with older versions will be inevitable because the new version will calibrate and track these segments better. One example is the incorporation of the Harrington equations [9] to determine the hip joint centres as published research clearly now indicates these are superior to the Davis model. In such cases there will be a rigorous analysis of how such developments affect results.
+Despite preserving the overall structure of the model some discrepancies with older versions will be inevitable because the new version will calibrate and track these segments better. One example is the incorporation of the Harrington equations ([Harrington et al. 2007](https://doi.org/10.1016/j.jbiomech.2006.02.003)) to determine the hip joint centres as published research clearly now indicates these are superior to the Davis model. In such cases there will be a rigorous analysis of how such developments affect results.
 
 Another difference will arise as a result of improved understanding of soft tissue artefact (STA) since the original development of the CGM . We now understand that the conventional lateral knee marker is particularly prone to STA ([Tasi et al. 2009](https://doi.org/10.4015/S1016237209001283),  [Akbarshahi et al. 2010](https://doi.org/10.1016/j.jbiomech.2010.01.002))  and other tracking markers for the femur and tibia segments are preferable. Tools will be developed to ensure that data captured with the old markerset can be reprocessed to be as compatible as possible with the new model (e.g. a version of the CGM based on the old marker set but with the new hip joint centre regression equations will be provided).
 
@@ -22,9 +25,9 @@ Future proofing will be ensured by moving to a kinematic fitting (inverse kinema
 
 ### Transparency and standardisation
 
-Despite there being good proprietary documentation of the CGM and reasonably comprehensive descriptions in the academic literature, many implementations of the CGM have developed a negative reputation for being black box applications. The new model will be developed by the team at the University of Salford and the Royal Children’s Hospital, Melbourne in [Python](https://www.python.org(/) and the code will be both be made available through [GitHub](https://github.com/) and lodged as an electronic appendix to the academic articles describing the model. Given Vicon's sponsorship we will focus first on implemenations specifically desinged to be used within the exisitng suite of Vicon products (Nexus and Polygon in particular)
+Despite there being good proprietary documentation of the CGM and reasonably comprehensive descriptions in the academic literature, many implementations of the CGM have developed a negative reputation for being black box applications. The new model will be developed by the team at the University of Salford and the Royal Children’s Hospital, Melbourne in [Python](https://www.python.org/) and the code will both be made available through [GitHub](https://github.com/) and lodged as an electronic appendix to the academic articles describing the model. Given Vicon's sponsorship we will focus first on implementations specifically designed to be used within the existing suite of Vicon products (Nexus and Polygon in particular).
 
-The model itself is envisaged as a standard package with minimal options which will be used unmodified by the users for whom it is intended. Other groups, with the skills to work with the publically available code, will clearly be able to adapt it however they see fit.
+The model itself is envisaged as a standard package with minimal options which will be used unmodified by the users for whom it is intended. Other groups, with the skills to work with the publicly available code, will clearly be able to adapt it however they see fit.
 
 ### Ease of use and quality assurance
 

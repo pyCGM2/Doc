@@ -8,11 +8,16 @@ type : "docs"
 weight: 4
 ---
 
+{{< notice "warning" >}}
+This section documents <strong>pyCGM2 5.0 release candidate (5.0rc2)</strong>. It does not cover the pyCGM2 version embedded in Vicon Nexus or distributed by Qualisys: for those, refer to the official Vicon and Qualisys documentation.
+{{< /notice >}}
 
-<p class="text-danger">
-  <strong>Note:</strong> This section documents <strong>pyCGM2 5.0 release candidate (5.0rc2)</strong>. It does not cover the pyCGM2 version embedded in Vicon Nexus or distributed by Qualisys: for those, refer to the official Vicon and Qualisys documentation.
-</p>
+## Which software do you use?
 
+{{< cards cols="2" >}}
+{{< card title="Vicon Nexus" icon="ti-desktop" badge="Nexus pipeline and command line" link="/NexusQualisys/Vicon Apps" more="Nexus commands" >}}The [pre-configured pipeline]({{< relref "/NexusQualisys/Vicon Apps/1pipelines" >}}) runs pyCGM2 from Nexus without typing anything. The same operations are available from the [command line]({{< relref "/NexusQualisys/Vicon Apps/2CommandLines" >}}).{{< /card >}}
+{{< card title="Qualisys QTM" icon="ti-video-camera" badge="Inside QTM and command line" link="/NexusQualisys/Qtm Apps" more="QTM workflow" >}}The whole workflow runs inside QTM, from the pyCGM2 menu and the *CGM2 Full workflow* analysis of the pyCGM2 QTM project.{{< /card >}}
+{{< /cards >}}
 
 ## The `pyCGM2` command
 
@@ -27,14 +32,13 @@ pyCGM2 -h
 `pyCGM2` and `pyCGM2.exe` are the same command. For developers, it points to the function `main` of `pyCGM2/Apps/Commands/rullThemAllCommands.py`.
 {{< /notice >}}
 
-The `pyCGM2` command has four sub-commands:
+The `pyCGM2` command has three sub-commands:
 
 | Sub-command | Description |
 |---|---|
 | `SETTINGS` | edit the pyCGM2 settings (e.g. `pyCGM2 SETTINGS RemoteEmg`, see [EMG]({{< relref "Vicon Apps/2CommandLines/EMG" >}})) |
 | `NEXUS` | call the Vicon Nexus commands (see [Nexus]({{< relref "Vicon Apps" >}})) |
 | `QTM` | call the Qualisys Track Manager (QTM) commands (see [QTM]({{< relref "Qtm Apps" >}})) |
-| `FLOW` | run the flow pipeline (edit, import, prepare, populate, report) |
 
 Add `-h` to any sub-command to list its commands and arguments, e.g. `pyCGM2 NEXUS -h`, `pyCGM2 NEXUS CGM2.3 Fitting -h` or `pyCGM2 QTM CGM Processing -h`.
 
@@ -43,9 +47,3 @@ Two other commands set up the Vicon Nexus integration, `pyCGM2-setup_NexusPackag
 {{< notice "tip" >}}
 The full reference of every command and argument is generated from the code in the [pyCGM2 API documentation](https://pycgm2.github.io/pyCGM2/Apps/apps.html).
 {{< /notice >}}
-
-
-## Which page for which software?
-
-- **Vicon Nexus**: the [pre-configured pipeline]({{< relref "Vicon Apps/1pipelines" >}}) runs pyCGM2 from Nexus without typing anything. The same operations are available from the [command line]({{< relref "Vicon Apps/2CommandLines" >}}).
-- **Qualisys QTM**: the whole workflow runs inside QTM, from the pyCGM2 menu and the *CGM2 Full workflow* analysis of the pyCGM2 QTM project (see [QTM]({{< relref "Qtm Apps" >}})).

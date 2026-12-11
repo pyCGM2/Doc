@@ -25,8 +25,8 @@ CGM1.0 to CGM2.5 share the same commands. The CGM2.6 adds a functional knee cali
 
 ## CGM1.0 to CGM2.5
 
-<center>
-<figure>
+<div style="text-align:center;margin:1.5rem 0;">
+
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
   subgraph Calibration
@@ -43,7 +43,8 @@ flowchart LR
   id21-->id22
   Calibration--->Fitting
 {{< /mermaid >}}
-</center>
+
+</div>
 
 
 ### Calibration
@@ -62,8 +63,8 @@ pyCGM2 NEXUS CGM2.4 Calibration
 pyCGM2 NEXUS CGM2.5 Calibration
 ```
 
-<div class="alert alert-dismissible alert-warning">
-  <strong>By default, the calibration:</strong>
+<div class="notices warning">
+  <p><strong>By default, the calibration:</strong></p>
   <ul>
   <li>aligns the longitudinal foot axis with the ground (<i>flat foot</i> option, familiar to Plug-in Gait users: the heel marker is moved to the height of the toe marker),</li>
   <li>aligns the medio-lateral axis of the head with the ground (<i>head flat</i> option),</li>
@@ -97,8 +98,8 @@ pyCGM2 NEXUS CGM2.4 Fitting
 pyCGM2 NEXUS CGM2.5 Fitting
 ```
 
-<div class="alert alert-dismissible alert-warning">
-  <strong>By default:</strong>
+<div class="notices warning">
+  <p><strong>By default:</strong></p>
   <ul>
   <li>like the Plug-in Gait, the CGM1.0 projects the joint moments in the distal segment,</li>
   <li>the CGM1.1 to CGM2.5 project the joint moments in the joint coordinate system (JCS).</li>
@@ -118,7 +119,7 @@ pyCGM2 NEXUS CGM2.3 Fitting -msm --proj Proximal
 ```
 
 {{< notice "tip" >}}
-Use the same marker diameter (`-md`) and suffix (`-ps`) for the calibration and the fitting. Default settings can also be changed in the setting files, see the [FAQ]({{< ref "FAQ" >}}).
+Use the same marker diameter (`-md`) and suffix (`-ps`) for the calibration and the fitting. Default settings can also be changed in the setting files, see the [FAQ]({{< relref "/faq/2.technical/3.cgmDefaultSettings" >}}).
 {{< /notice >}}
 
 All arguments: [argument reference]({{< relref "/NexusQualisys/Vicon Apps/3argumentReferences#cgm" >}}) or [API documentation](https://pycgm2.github.io/pyCGM2/Apps/nexus.html#pyCGM2-NEXUS-CGM1.0).
@@ -132,8 +133,8 @@ The CGM2.6 refines the knee joint axis of a CGM2.3 (or later) model with a **fun
 We recommend recording a left and a right functional knee calibration trial separately.
 {{< /notice >}}
 
-<center>
-<figure>
+<div style="text-align:center;margin:1.5rem 0;">
+
 {{< mermaid align="left" theme="neutral" >}}
 flowchart LR
   subgraph Calibration
@@ -161,7 +162,8 @@ flowchart LR
   KneeCalibration--->Fitting
   id31-->id32
 {{< /mermaid >}}
-</center>
+
+</div>
 
 ```bash
 pyCGM2 NEXUS CGM2.6 SARA -s Left

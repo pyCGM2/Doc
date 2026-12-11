@@ -8,15 +8,24 @@ type :
 weight: 1
 ---
 
-### Application of the CGM2.1
-
-
-This code shows how you can apply the CGM2.1 on your c3d trials.
-
-{{< notice "tip" >}}
-  You can replicate the process on all CGM. Just check out the input arguments of the calibration and fitting operations
+{{< notice "info" >}}
+**In short:** this script calibrates the CGM2.1 on a static trial, fits it on a gait trial, then saves the gait trial with the model outputs.
 {{< /notice >}}
 
+## What the script does
+
+1. Reads the static and gait c3d files as `btk.Acquisition` instances.
+2. Loads the CGM2.1 settings and reads the model options from them (e.g. the `Left flat foot` option).
+3. Sets the anthropometric parameters.
+4. Calibrates the CGM2.1 on the static trial.
+5. Fits the CGM2.1 on the gait trial to get kinematics and kinetics.
+6. Exports the CGM2.1 outputs into a new c3d file with the suffix `-modelled.c3d`.
+
+{{< notice "tip" >}}
+The same process applies to every CGM: only the input arguments of the calibration and fitting functions change (see the [API documentation](https://pycgm2.github.io/pyCGM2/)).
+{{< /notice >}}
+
+## The script
 
 ```python
 # -*- coding: utf-8 -*-
@@ -106,7 +115,7 @@ model,finalAcqStatic,error = cgm2_1.calibrate(DATA_PATH,
 momentProjection = enums.enumFromtext(settings["Fitting"]["Moment Projection"],enums.MomentProjection)
 pointSuffix = settings["Global"]["Point suffix"]
 
-# force plate assignement
+# force plate assignment
 acq = btkTools.smartReader(DATA_PATH+trialName) # btk.Acquisition instance
 mfpa = forceplates.matchingFootSideOnForceplate(acq) #detect correct foot contact with a force plate
 
@@ -118,7 +127,7 @@ acqGait,detectAnomaly = cgm2_1.fitting(model,DATA_PATH, trialName,
     pointSuffix,
     mfpa,
     momentProjection,
-    frameInit= None, frameEnd= None )# acqGait updated with CGM2.1 ouputs ( kinematics and kinetics)
+    frameInit= None, frameEnd= None )# acqGait updated with CGM2.1 outputs (kinematics and kinetics)
 
 # EXPORT
 # -------
@@ -126,17 +135,10 @@ btkTools.smartWriter(acqGait, DATA_PATH+trialName[:-4]+"-modelled.c3d") # save t
 
 ```
 
-Briefly, the code above,
-
- 1. constructs `btk.Acquisition` instances from your static and gait trial c3d files.
- 2. calls settings of the CGM2.1 and extract from them the  model options ( eg `left flat Foot` options).
- 3. loads the required anthropometric data
- 4. calibrates the CGM2.1
- 5. applies the fitting operation on the gait trial to get kinematics and kinetics.
-
-Eventually, the code exports CGM2.1 outputs in a new c3d file suffixed with `-modelled.c3d`
-
 {{< notice "note" >}}
-  As you can see, the code calls the settings from the file `CGM2_1-pyCGM2.settings`. Unless your data folder does not contain this file,
-  the code will load by default the file located in the folder `pyCGM2/Settings/CGM2_1-pyCGM2.settings`
+The script reads the settings of the file `CGM2_1-pyCGM2.settings`. If your data folder does not contain this file, the default file `pyCGM2/Settings/CGM2_1-pyCGM2.settings` is loaded.
 {{< /notice >}}
+
+### Next step
+
+[Detect gait events]({{< relref "/API/Gait Applications/gaitEvent" >}}) →

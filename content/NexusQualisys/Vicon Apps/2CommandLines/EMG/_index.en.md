@@ -34,7 +34,7 @@ Except the *Temporal* plot, the EMG commands need gait events. Use `-ige` to ign
 
 The EMG commands look for analog channels named `EMG1` to `EMG16`. Label your EMG channels in Nexus accordingly:
 
-![nexusEMGconfig](nexusEMGconfig.jpg)
+{{< fig src="nexusEMGconfig.jpg" alt="EMG channels in Nexus" caption="EMG analog channels labelled EMG1 to EMG16 in Nexus." >}}
 
 
 ### Edit the EMG settings of the session
