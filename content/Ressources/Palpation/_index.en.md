@@ -16,6 +16,8 @@ Marker placement is the first source of error in clinical gait analysis: a marke
 | Ankle   | ANK, MED |
 | Foot    | HEE, TOE, VMH, FMH, SMH |
 
+{{< palpation-map >}}
+
 For more detail on each landmark, see the reference book [**Color Atlas of Skeletal Landmark Definitions**](https://www.elsevier.com/books/color-atlas-of-skeletal-landmark-definitions/van-sint-jan/978-0-443-10315-5) (Van Sint Jan).
 
 ![Color Atlas of Skeletal Landmark Definitions](palpationVSJ_Book.png)
@@ -58,7 +60,7 @@ For more detail on each landmark, see the reference book [**Color Atlas of Skele
 
 The length of the femur used below is defined by the ASIS and femoral epicondyle markers.
 
-### THI (lateral thigh)
+### THI (lateral thigh) {#thi}
 
 **With a wand**
 
@@ -194,7 +196,7 @@ The length of the tibia used below is defined by the femoral epicondyle and mall
 
 * Place the top of the baseplate over the most prominent aspect of the posterior calcaneus.
 
-### TOE (2nd metatarso-cuneiform joint)
+### TOE (2nd metatarso-cuneiform joint) {#toe}
 
 > The second metatarsal lies next to the metatarsal of the hallux. The metatarso-cuneiform joint links its base to the bone proximal to it, the middle cuneiform.
 
@@ -215,7 +217,7 @@ The length of the tibia used below is defined by the femoral epicondyle and mall
 
 * Place the middle of the marker over the metatarso-cuneiform joint, in the centre of the metatarsal (medial to lateral).
 
-### VMH (5th metatarsophalangeal joint)
+### VMH (5th metatarsophalangeal joint) {#vmh}
 
 > The fifth metatarsal is the most lateral of the metatarsals. Its base is the most prominent part of the bone.
 
@@ -229,7 +231,7 @@ The length of the tibia used below is defined by the femoral epicondyle and mall
 
 * Place the centre of the baseplate on the line of the 5th metatarsophalangeal joint (dorsal aspect), just lateral to the extensor digitorum longus tendon.
 
-### FMH (1st metatarsophalangeal joint)
+### FMH (1st metatarsophalangeal joint) {#fmh}
 
 > The first metatarsal is the metatarsal of the hallux.
 
@@ -242,7 +244,7 @@ The length of the tibia used below is defined by the femoral epicondyle and mall
 
 * Place the centre of the baseplate on the line of the 1st metatarsophalangeal joint (dorsal aspect), just medial to the extensor hallucis longus tendon.
 
-### SMH (2nd metatarsophalangeal joint)
+### SMH (2nd metatarsophalangeal joint) {#smh}
 
 **Palpation**
 

@@ -1,0 +1,191 @@
+{{- /*
+  Clickable map of the CGM lower-limb markers, drawn as inline SVG.
+  Three views: anterior (right limb, left limb faded), lateral (right side), right foot dorsal.
+  Each marker links to the heading of the same id on the page (#psis, #thi, #toe…):
+  headings whose automatic id differs between languages carry an explicit {#id}.
+  Usage: {{< palpation-map >}}   Text follows the page language (fr, otherwise en).
+*/ -}}
+{{- $fr := eq .Page.Language.Lang "fr" -}}
+{{- $col := dict
+  "pelvis" "#6a4c9c" "thigh" "#1f6fb2" "knee" "#0f8b7a"
+  "shank" "#c8711a" "ankle" "#c23b4e" "foot" "#4a8a2c" -}}
+{{- $seg := slice
+  (dict "k" "pelvis" "en" "Pelvis" "fr" "Bassin")
+  (dict "k" "thigh"  "en" "Thigh"  "fr" "Cuisse")
+  (dict "k" "knee"   "en" "Knee"   "fr" "Genou")
+  (dict "k" "shank"  "en" "Shank"  "fr" "Jambe")
+  (dict "k" "ankle"  "en" "Ankle"  "fr" "Cheville")
+  (dict "k" "foot"   "en" "Foot"   "fr" "Pied") -}}
+{{- $name := dict
+  "psis" (dict "en" "posterior superior iliac spine" "fr" "épine iliaque postéro-supérieure")
+  "asis" (dict "en" "anterior superior iliac spine" "fr" "épine iliaque antéro-supérieure")
+  "thi"  (dict "en" "lateral thigh, halfway down (wand)" "fr" "face latérale de la cuisse, à mi-hauteur (baguette)")
+  "thap" (dict "en" "anterior thigh, one third down" "fr" "face antérieure de la cuisse, au tiers supérieur")
+  "thad" (dict "en" "anterior thigh, two thirds down" "fr" "face antérieure de la cuisse, aux deux tiers")
+  "kne"  (dict "en" "lateral femoral epicondyle" "fr" "épicondyle latéral du fémur")
+  "knm"  (dict "en" "medial femoral epicondyle" "fr" "épicondyle médial du fémur")
+  "tib"  (dict "en" "lateral shank, halfway down (wand)" "fr" "face latérale de la jambe, à mi-hauteur (baguette)")
+  "tiap" (dict "en" "2 cm below the tibial tubercle" "fr" "2 cm sous la tubérosité tibiale")
+  "tiad" (dict "en" "tibial crest, halfway down" "fr" "crête tibiale, à mi-hauteur")
+  "ank"  (dict "en" "lateral malleolus" "fr" "malléole latérale")
+  "med"  (dict "en" "medial malleolus" "fr" "malléole médiale")
+  "hee"  (dict "en" "posterior calcaneus" "fr" "face postérieure du calcanéum")
+  "toe"  (dict "en" "2nd metatarso-cuneiform joint" "fr" "2e articulation métatarso-cunéenne")
+  "vmh"  (dict "en" "5th metatarsophalangeal joint" "fr" "5e articulation métatarso-phalangienne")
+  "fmh"  (dict "en" "1st metatarsophalangeal joint" "fr" "1re articulation métatarso-phalangienne")
+  "smh"  (dict "en" "2nd metatarsophalangeal joint" "fr" "2e articulation métatarso-phalangienne") -}}
+{{- /* x,y: marker; tx,ty,a: label (a = start|middle|end); lx,ly: leader start (optional) */ -}}
+{{- $mk := slice
+  (dict "id" "asis" "s" "pelvis" "x" 118 "y" 94  "tx" 22  "ty" 98  "a" "start" "lx" 54  "ly" 94)
+  (dict "id" "thi"  "s" "thigh"  "x" 68  "y" 201 "tx" 68  "ty" 187 "a" "middle")
+  (dict "id" "thap" "s" "thigh"  "x" 134 "y" 165 "tx" 144 "ty" 169 "a" "start")
+  (dict "id" "thad" "s" "thigh"  "x" 139 "y" 238 "tx" 149 "ty" 242 "a" "start")
+  (dict "id" "kne"  "s" "knee"   "x" 118 "y" 314 "tx" 22  "ty" 318 "a" "start" "lx" 52  "ly" 314)
+  (dict "id" "knm"  "s" "knee"   "x" 171 "y" 310 "tx" 334 "ty" 314 "a" "end"   "lx" 300 "ly" 310)
+  (dict "id" "tiap" "s" "shank"  "x" 146 "y" 344 "tx" 156 "ty" 348 "a" "start")
+  (dict "id" "tiad" "s" "shank"  "x" 148 "y" 412 "tx" 158 "ty" 416 "a" "start")
+  (dict "id" "tib"  "s" "shank"  "x" 94  "y" 411 "tx" 94  "ty" 397 "a" "middle")
+  (dict "id" "ank"  "s" "ankle"  "x" 129 "y" 512 "tx" 22  "ty" 516 "a" "start" "lx" 52  "ly" 512)
+  (dict "id" "med"  "s" "ankle"  "x" 166 "y" 504 "tx" 334 "ty" 508 "a" "end"   "lx" 300 "ly" 504)
+
+  (dict "id" "psis" "s" "pelvis" "x" 427 "y" 84  "tx" 390 "ty" 88  "a" "end"   "lx" 394 "ly" 84)
+  (dict "id" "asis" "s" "pelvis" "x" 513 "y" 97  "tx" 560 "ty" 101 "a" "start" "lx" 556 "ly" 97)
+  (dict "id" "thi"  "s" "thigh"  "x" 468 "y" 205 "tx" 560 "ty" 209 "a" "start" "lx" 556 "ly" 205)
+  (dict "id" "kne"  "s" "knee"   "x" 464 "y" 312 "tx" 560 "ty" 316 "a" "start" "lx" 556 "ly" 312)
+  (dict "id" "tib"  "s" "shank"  "x" 457 "y" 412 "tx" 560 "ty" 416 "a" "start" "lx" 556 "ly" 412)
+  (dict "id" "ank"  "s" "ankle"  "x" 466 "y" 509 "tx" 390 "ty" 496 "a" "end"   "lx" 394 "ly" 492)
+  (dict "id" "hee"  "s" "foot"   "x" 439 "y" 528 "tx" 390 "ty" 532 "a" "end"   "lx" 394 "ly" 528)
+  (dict "id" "toe"  "s" "foot"   "x" 500 "y" 512 "tx" 560 "ty" 476 "a" "start" "lx" 558 "ly" 472)
+  (dict "id" "vmh"  "s" "foot"   "x" 532 "y" 537 "tx" 590 "ty" 512 "a" "start" "lx" 588 "ly" 508)
+
+  (dict "id" "fmh"  "s" "foot"   "x" 776 "y" 338 "tx" 738 "ty" 342 "a" "end"   "lx" 742 "ly" 338)
+  (dict "id" "smh"  "s" "foot"   "x" 808 "y" 331 "tx" 810 "ty" 244 "a" "middle" "lx" 810 "ly" 250)
+  (dict "id" "vmh"  "s" "foot"   "x" 874 "y" 357 "tx" 922 "ty" 361 "a" "start" "lx" 918 "ly" 357)
+  (dict "id" "toe"  "s" "foot"   "x" 810 "y" 434 "tx" 738 "ty" 438 "a" "end"   "lx" 742 "ly" 434)
+  (dict "id" "hee"  "s" "foot"   "x" 826 "y" 548 "tx" 922 "ty" 552 "a" "start" "lx" 918 "ly" 548) -}}
+{{- $lang := cond $fr "fr" "en" -}}
+<figure class="palpation-map" style="margin:1.75rem auto;max-width:1000px;">
+<style>
+.palpation-map .scroll{overflow-x:auto}
+.palpation-map svg{width:100%;min-width:640px;height:auto;display:block;font-family:inherit}
+.palpation-map .skin{fill:#f4e7dc;stroke:#b8957a;stroke-width:1.5;stroke-linejoin:round}
+.palpation-map .ghost{opacity:.45}
+.palpation-map .bone{fill:none;stroke:#e2cdb8;stroke-width:9;stroke-linecap:round}
+.palpation-map .fold{fill:none;stroke:#c9a88c;stroke-width:1.1;stroke-linecap:round}
+.palpation-map .guide{fill:none;stroke:#a08770;stroke-width:1;stroke-dasharray:4 3}
+.palpation-map .lead{stroke:#8a8a8a;stroke-width:1}
+.palpation-map a,.palpation-map a:hover{text-decoration:none}
+.palpation-map .mk circle{stroke:#fff;stroke-width:1.5;transition:r .15s}
+.palpation-map .mk text{font-size:13px;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.palpation-map .mk:hover circle,.palpation-map .mk:focus circle{r:9px}
+.palpation-map .mk:hover text{text-decoration:underline}
+.palpation-map .title{font-size:15px;font-weight:700;fill:#333;text-anchor:middle}
+.palpation-map .hint{font-size:11.5px;fill:#777;font-style:italic}
+.palpation-map .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;font-size:.85em;margin-top:.6rem}
+.palpation-map .legend span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-right:.35em;vertical-align:-.05em;background:var(--c)}
+.palpation-map figcaption{font-size:.85em;color:#6c757d;font-style:italic;text-align:center;margin-top:.4rem}
+</style>
+<div class="scroll"><svg viewBox="0 0 1000 600" role="img" aria-label="{{ cond $fr "Carte des marqueurs du membre inférieur" "Map of the lower-limb markers" }}">
+  <!-- panel titles and separators -->
+  <text class="title" x="175" y="22">{{ cond $fr "Vue antérieure" "Anterior view" }}</text>
+  <text class="title" x="495" y="22">{{ cond $fr "Vue latérale (côté droit)" "Lateral view (right side)" }}</text>
+  <text class="title" x="830" y="22">{{ cond $fr "Pied droit, vue dorsale" "Right foot, dorsal view" }}</text>
+  <line x1="345" y1="40" x2="345" y2="590" stroke="#e3e3e3"/>
+  <line x1="660" y1="40" x2="660" y2="590" stroke="#e3e3e3"/>
+  <line x1="10" y1="548" x2="340" y2="548" stroke="#ccc"/>
+  <line x1="350" y1="548" x2="650" y2="548" stroke="#ccc"/>
+
+  <defs>
+    <linearGradient id="pm-fade-g" gradientUnits="userSpaceOnUse" x1="0" y1="36" x2="0" y2="78">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="pm-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="600">
+      <rect x="0" y="0" width="1000" height="600" fill="url(#pm-fade-g)"/>
+    </mask>
+  </defs>
+
+  <!-- ===== anterior view: both limbs, markers on the right limb (viewer's left) ===== -->
+  <g mask="url(#pm-fade)">
+    <path class="skin" d="M108,40 C104,55 98,68 96,82 C93,100 88,120 88,140 C88,160 90,178 94,195 C98,215 102,232 106,250 C110,268 114,280 116,292 C119,300 120,308 118,316 C116,324 117,332 119,338 C121,348 119,360 118,372 C117,395 121,420 126,440 C130,460 132,478 132,492 C133,502 130,508 128,514 C126,522 122,528 122,536 C122,542 122,548 126,548 L168,548 C174,546 175,538 172,532 C170,522 168,512 166,505 C164,498 161,494 161,488 C161,470 162,455 164,440 C168,415 176,395 174,378 C172,360 168,348 167,338 C166,328 172,318 171,310 C170,300 168,292 169,285 C170,270 171,255 172,240 C173,215 174,190 175,176 C176,190 177,215 178,240 C179,255 180,270 181,285 C182,292 180,300 179,310 C178,318 184,328 183,338 C182,348 178,360 176,378 C174,395 182,415 186,440 C188,455 189,470 189,488 C189,494 186,498 184,505 C182,512 180,522 178,532 C175,538 176,546 182,548 L224,548 C228,548 228,542 228,536 C228,528 224,522 222,514 C220,508 217,502 218,492 C218,478 220,460 224,440 C229,420 233,395 232,372 C231,360 229,348 231,338 C233,332 234,324 232,316 C230,308 231,300 234,292 C236,280 240,268 244,250 C248,232 252,215 256,195 C260,178 262,160 262,140 C262,120 257,100 254,82 C252,68 246,55 242,40 Z"/>
+    <!-- inguinal folds, navel, iliac crests -->
+    <path class="fold" d="M118,104 C135,130 155,155 170,172"/>
+    <path class="fold" d="M232,104 C215,130 195,155 180,172"/>
+    <path class="fold" d="M104,70 C108,80 112,88 118,94"/>
+    <path class="fold" d="M246,70 C242,80 238,88 232,94"/>
+    <ellipse class="fold" cx="175" cy="50" rx="2.5" ry="4"/>
+  </g>
+  <!-- patellae, tibial crests, toe separations -->
+  <ellipse class="fold" cx="143" cy="300" rx="11" ry="13"/>
+  <ellipse class="fold" cx="207" cy="300" rx="11" ry="13"/>
+  <path class="fold" d="M146,334 C147,380 148,440 150,488"/>
+  <path class="fold" d="M204,334 C203,380 202,440 200,488"/>
+  <path class="fold" d="M137,540 L137,548 M147,538 L147,548 M157,538 L157,548"/>
+  <path class="fold" d="M213,540 L213,548 M203,538 L203,548 M193,538 L193,548"/>
+  <line class="guide" x1="114" y1="318" x2="174" y2="318"/>
+  <line class="guide" x1="176" y1="318" x2="236" y2="318"/>
+  <circle cx="232" cy="94" r="5" fill="{{ $col.pelvis }}" class="ghost"/>
+  <line class="guide" x1="118" y1="94" x2="232" y2="94"/>
+  <!-- THI / TIB wands, seen edge-on: stem from the skin to the marker -->
+  <rect x="93" y="195" width="5" height="12" rx="1" fill="#9a9a9a"/>
+  <line x1="94" y1="201" x2="70" y2="201" stroke="#9a9a9a" stroke-width="2.5"/>
+  <rect x="117" y="405" width="5" height="12" rx="1" fill="#9a9a9a"/>
+  <line x1="118" y1="411" x2="96" y2="411" stroke="#9a9a9a" stroke-width="2.5"/>
+  <text class="hint" x="22" y="224">{{ cond $fr "baguette" "wand" }}</text>
+  <text class="hint" x="22" y="580">← {{ cond $fr "latéral" "lateral" }}</text>
+  <text class="hint" x="160" y="580">{{ cond $fr "médial" "medial" }} →</text>
+
+  <!-- ===== lateral view: right side, facing right ===== -->
+  <g mask="url(#pm-fade)">
+    <path class="skin" d="M432,40 C430,50 428,60 428,70 C428,85 425,98 420,110 C412,125 402,138 402,155 C402,175 406,192 414,200 C418,220 421,240 422,260 C424,280 430,292 430,305 C430,315 428,322 424,330 C420,340 420,355 421,372 C422,395 424,415 428,430 C434,448 444,465 446,482 C448,492 447,498 446,505 C444,512 437,520 438,530 C439,542 444,548 452,548 L548,548 C558,548 568,548 566,542 C565,536 558,532 548,530 C536,527 522,522 510,516 C498,511 489,506 486,500 C484,492 484,480 484,470 C484,440 488,410 488,380 C488,360 492,348 494,338 C496,332 499,328 500,322 C504,315 505,307 502,300 C500,295 500,290 500,285 C506,255 516,230 514,200 C514,170 508,145 506,128 C506,115 512,104 514,96 C518,80 522,60 520,40 Z"/>
+    <!-- gluteal fold, iliac crest -->
+    <path class="fold" d="M404,184 C414,196 424,200 434,198"/>
+    <path class="fold" d="M430,64 C460,56 494,66 512,90"/>
+  </g>
+  <ellipse class="fold" cx="493" cy="304" rx="6" ry="11"/>
+  <ellipse class="fold" cx="466" cy="509" rx="7" ry="9"/>
+  <path class="fold" d="M482,548 C496,542 516,542 530,548"/>
+  <line class="guide" x1="410" y1="82" x2="532" y2="99"/>
+  <text class="hint" x="436" y="76">{{ cond $fr "plan du bassin" "pelvic plane" }}</text>
+  <line class="guide" x1="426" y1="318" x2="502" y2="318"/>
+  <text class="hint" x="360" y="580">← {{ cond $fr "postérieur" "posterior" }}</text>
+  <text class="hint" x="562" y="580">{{ cond $fr "antérieur" "anterior" }} →</text>
+
+  <!-- ===== right foot, dorsal view (toes up, hallux medial = left) ===== -->
+  <path class="skin" d="M760,336 C758,300 762,262 778,258 C794,256 797,295 794,336 Z"/>
+  <path class="skin" d="M797,332 C795,300 800,266 810,264 C820,264 822,300 819,332 Z"/>
+  <path class="skin" d="M822,340 C821,310 825,280 834,279 C843,280 844,312 842,342 Z"/>
+  <path class="skin" d="M845,350 C844,322 848,296 856,295 C864,296 864,325 862,352 Z"/>
+  <path class="skin" d="M865,362 C864,338 868,316 875,315 C882,316 884,340 880,364 Z"/>
+  <path class="fold" d="M766,300 C772,304 784,304 790,300"/>
+  <path class="skin" d="M826,548 C806,548 790,536 789,512 C788,490 790,470 786,448 C782,425 776,400 770,378 C765,360 758,346 760,330 C762,318 772,314 782,318 C800,320 815,322 830,330 C848,338 865,346 878,352 C888,358 892,368 890,382 C887,405 882,425 878,438 C875,448 873,462 870,480 C868,500 866,520 862,535 C856,546 842,548 826,548 Z"/>
+  <line class="bone" x1="792" y1="445" x2="776" y2="342"/>
+  <line class="bone" x1="810" y1="432" x2="808" y2="334"/>
+  <line class="bone" x1="830" y1="440" x2="832" y2="342"/>
+  <line class="bone" x1="848" y1="446" x2="853" y2="350"/>
+  <line class="bone" x1="868" y1="452" x2="874" y2="360"/>
+  <polyline class="guide" points="784,447 800,446 805,432 816,433 822,442 878,455"/>
+  <text class="hint" x="884" y="470">{{ cond $fr "interligne" "tarso-" }}</text>
+  <text class="hint" x="884" y="484">{{ cond $fr "tarso-métatarsien" "metatarsal line" }}</text>
+  <text class="hint" x="672" y="580">← {{ cond $fr "médial" "medial" }}</text>
+  <text class="hint" x="930" y="580">{{ cond $fr "latéral" "lateral" }} →</text>
+
+  <!-- ===== markers ===== -->
+  {{- range $m := $mk }}
+  {{- $c := index $col $m.s }}
+  <a class="mk" href="#{{ $m.id }}">
+    <title>{{ upper $m.id }} — {{ index (index $name $m.id) $lang }}</title>
+    {{- with $m.lx }}
+    <line class="lead" x1="{{ . }}" y1="{{ $m.ly }}" x2="{{ $m.x }}" y2="{{ $m.y }}"/>
+    {{- end }}
+    <circle cx="{{ $m.x }}" cy="{{ $m.y }}" r="6.5" fill="{{ $c }}"/>
+    <text x="{{ $m.tx }}" y="{{ $m.ty }}" text-anchor="{{ $m.a }}" fill="{{ $c }}">{{ upper $m.id }}</text>
+  </a>
+  {{- end }}
+</svg></div>
+<div class="legend">
+  {{- range $seg }}
+  <span style="--c:{{ index $col .k }}">{{ index . $lang }}</span>
+  {{- end }}
+</div>
+<figcaption>{{ cond $fr "Cliquez sur un marqueur pour aller à sa fiche de palpation. Le survol affiche le repère anatomique." "Click a marker to jump to its palpation guide. Hover to see the anatomical landmark." }}</figcaption>
+</figure>
