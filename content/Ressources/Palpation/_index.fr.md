@@ -16,6 +16,8 @@ Le placement des marqueurs est la première source d'erreur en analyse clinique 
 | Cheville | ANK, MED |
 | Pied    | HEE, TOE, VMH, FMH, SMH |
 
+{{< palpation-map >}}
+
 Pour plus de détails sur chaque repère, consultez l'ouvrage de référence [**Color Atlas of Skeletal Landmark Definitions**](https://www.elsevier.com/books/color-atlas-of-skeletal-landmark-definitions/van-sint-jan/978-0-443-10315-5) (Van Sint Jan).
 
 ![Color Atlas of Skeletal Landmark Definitions](palpationVSJ_Book.png)
@@ -58,7 +60,7 @@ Pour plus de détails sur chaque repère, consultez l'ouvrage de référence [**
 
 La longueur du fémur utilisée ci-dessous est définie par les marqueurs de l'EIAS et de l'épicondyle fémoral.
 
-### THI (cuisse latérale)
+### THI (cuisse latérale) {#thi}
 
 **Avec une baguette**
 
@@ -194,7 +196,7 @@ La longueur du tibia utilisée ci-dessous est définie par les marqueurs de l'é
 
 * Placez le haut de l'embase sur la partie la plus saillante de la face postérieure du calcanéum.
 
-### TOE (2e articulation métatarso-cunéenne)
+### TOE (2e articulation métatarso-cunéenne) {#toe}
 
 > Le deuxième métatarsien est voisin de celui de l'hallux. L'articulation métatarso-cunéenne relie sa base à l'os situé en amont, le cunéiforme intermédiaire.
 
@@ -215,7 +217,7 @@ La longueur du tibia utilisée ci-dessous est définie par les marqueurs de l'é
 
 * Placez le milieu du marqueur sur l'articulation métatarso-cunéenne, au centre du métatarsien (dans le sens médio-latéral).
 
-### VMH (5e articulation métatarso-phalangienne)
+### VMH (5e articulation métatarso-phalangienne) {#vmh}
 
 > Le cinquième métatarsien est le plus latéral des métatarsiens. Sa base est la partie la plus saillante de l'os.
 
@@ -229,7 +231,7 @@ La longueur du tibia utilisée ci-dessous est définie par les marqueurs de l'é
 
 * Placez le centre de l'embase sur l'interligne de la 5e articulation métatarso-phalangienne (face dorsale), juste en dehors du tendon du long extenseur des orteils.
 
-### FMH (1re articulation métatarso-phalangienne)
+### FMH (1re articulation métatarso-phalangienne) {#fmh}
 
 > Le premier métatarsien est celui de l'hallux.
 
@@ -242,7 +244,7 @@ La longueur du tibia utilisée ci-dessous est définie par les marqueurs de l'é
 
 * Placez le centre de l'embase sur l'interligne de la 1re articulation métatarso-phalangienne (face dorsale), juste en dedans du tendon du long extenseur de l'hallux.
 
-### SMH (2e articulation métatarso-phalangienne)
+### SMH (2e articulation métatarso-phalangienne) {#smh}
 
 **Palpation**
 
