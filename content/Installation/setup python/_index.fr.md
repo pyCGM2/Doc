@@ -17,16 +17,41 @@ Nous recommandons d'abord d'installer la distribution python **Miniconda**. Un e
 
 ## Installation de Miniconda
 
-1. Allez sur la [page de téléchargement](https://docs.conda.io/en/latest/miniconda.html) de Miniconda.
-2. Téléchargez l'un des derniers installateurs Python 3 pour Windows 64 bits.
+### 1. Télécharger l'installateur
 
-   {{< fig src="miniconda-installation.jpg" alt="Page de téléchargement de Miniconda" caption="La page de téléchargement de Miniconda." >}}
+1. Allez sur [anaconda.com/download](https://www.anaconda.com/download).
+2. Dans le bloc **Build With Python**, sélectionnez **Miniconda**, puis cliquez sur **Get Started With Miniconda**. Aucune inscription n'est nécessaire.
 
-3. Lancez le fichier téléchargé et suivez l'installation avec les options par défaut.
+   {{< fig src="miniconda-download-page.jpg" alt="Page de téléchargement d'anaconda.com avec Miniconda sélectionné" caption="Sélectionnez Miniconda, puis cliquez sur Get Started With Miniconda." >}}
 
-Une fois l'installation terminée, le dossier **Anaconda-64 bits** apparaît dans le menu Démarrer. Il contient l'**Anaconda Prompt (miniconda)**, la console qui sert à lancer les commandes et scripts python.
+3. Sur la page **Choose Your Download**, gardez l'onglet **Windows** et, sous **Miniconda**, cliquez sur **Windows 64-bit (x86_64) graphical installer**. Ne choisissez l'installateur *arm64* que si votre PC a un processeur Arm (ex. Snapdragon X).
+
+   {{< fig src="miniconda-choose-installer.jpg" alt="Page Choose Your Download, colonne Miniconda" caption="Téléchargez l'installateur graphique Windows 64-bit (x86_64) dans la colonne Miniconda." >}}
+
+### 2. Lancer l'installateur
+
+1. Double-cliquez sur le fichier `.exe` téléchargé (dossier *Téléchargements*).
+2. Acceptez la licence (**I Agree**).
+3. Choisissez **Just Me (Recommended)** : aucun droit administrateur n'est nécessaire.
+4. Gardez le dossier de destination proposé (évitez les chemins avec espaces ou caractères spéciaux).
+5. Dans les options avancées, gardez les valeurs par défaut : **Create shortcuts** coché, **Add Miniconda3 to my PATH** *décoché*.
+6. Cliquez sur **Install**, puis **Next** et **Finish**.
+
+{{< notice "note" >}}
+Miniconda installe un python récent dans son environnement `base`. Ce n'est pas un problème : pyCGM2 s'installe dans un environnement dédié en python 3.10 ou 3.11, créé à la page suivante.
+{{< /notice >}}
+
+### 3. Vérifier l'installation
+
+Ouvrez le menu Démarrer et tapez **Anaconda Prompt** : la console **Anaconda Prompt (miniconda3)** est celle qui servira à lancer les commandes pyCGM2.
 
 {{< fig src="anacondaConsole.png" alt="Anaconda Prompt dans le menu Démarrer" caption="L'Anaconda Prompt (miniconda) dans le menu Démarrer." >}}
+
+L'invite commence par `(base)`, ce qui indique que conda est actif. Vous pouvez le vérifier avec :
+
+```
+conda --version
+```
 
 ## Pour se former à Python
 
