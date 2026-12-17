@@ -1,0 +1,71 @@
+graph TD
+    A[MainParser] -->|Subparsers| B(SETTINGS)
+    A -->|Subparsers| C(NEXUS)
+    A -->|Subparsers| D(QTM)
+
+    B --> B1[Edit]
+    B1 -->|'-m', '--model'| B1a[Copy CGM Settings]
+    B1 -->|'-e', '--emg'| B1b[Copy EMG Settings]
+
+    C --> C1[CGM1.0...CGM2.6]
+    C --> C2[Events]
+    C --> C3[Gaps]
+    C --> C4[Plots]
+    C --> C5[System]
+
+    C1 --> C1a[Calibration]
+    C1 --> C1b[Fitting]
+    
+    %% Calibration Parser Common Arguments
+    C1a --> C1a1[CGM1.0...CGM2.5 Common Arguments]
+    C1a1 -->|'-l', '--leftFlatFoot'| C1a1a[Left Flat Foot]
+    C1a1 -->|'-r', '--rightFlatFoot'| C1a1b[Right Flat Foot]
+    C1a1 -->|'-hf', '--headFlat'| C1a1c[Head Flat]
+    C1a1 -->|'-md', '--markerDiameter'| C1a1d[Marker Diameter]
+    C1a1 -->|'-ps', '--pointSuffix'| C1a1e[Point Suffix]
+    C1a1 -->|'--check'| C1a1f[Check CGM Version]
+    C1a1 -->|'--resetMP'| C1a1g[Reset MP]
+    C1a1 -->|'--forceMP'| C1a1h[Force MP]
+    C1a1 -->|'-ae', '--anomalyException'| C1a1i[Anomaly Exception]
+    C1a1 -->|'--offline'| C1a1j[Offline]
+
+
+    %% Fitting Parser Common Arguments
+    C1b --> C1b1[All CGM Versions]
+    C1b1 -->|'-md', '--markerDiameter'| C1b1a[Marker Diameter]
+    C1b1 -->|'-ps', '--pointSuffix'| C1b1b[Point Suffix]
+    C1b1 -->|'--check'| C1b1c[Check CGM Version]
+    C1b1 -->|'-ae', '--anomalyException'| C1b1d[Anomaly Exception]
+    C1b1 -->|'-fi', '--frameInit'| C1b1e[Frame Init]
+    C1b1 -->|'-fe', '--frameEnd'| C1b1f[Frame End]
+    C1b1 -->|'--offline'| C1b1g[Offline]
+    C1b1 -->|'-c3d', '--c3d'| C1b1h[Load c3d]
+
+    C2 --> C2a[Zeni]
+    C2a -->|'-fso', '--footStrikeOffset'| C2a1[Foot Strike Offset]
+    C2a -->|'-foo', '--footOffOffset'| C2a2[Foot Off Offset]
+
+    C3 --> C3a[Kalman]
+    C3 --> C3b[Gloersen]
+    C3a -->|--markers| C3a1[List of Markers]
+    C3b -->|--markers| C3b1[List of Markers]
+
+    C4 --> C4a[STP]
+    C4 --> C4b[Kinematics]
+    C4 --> C4c[Kinetics]
+    C4 --> C4d[EMG]
+    C4b --> C4b1[Temporal]
+    C4b --> C4b2[Normalized]
+    C4b --> C4b3[Comparison]
+    C4b --> C4b4[MAP]
+    C4c --> C4c1[Temporal]
+    C4c --> C4c2[Normalized]
+    C4c --> C4c3[Comparison]
+    C4d --> C4d1[Temporal]
+    C4d --> C4d2[Normalized]
+    C4d --> C4d3[Comparison]
+
+    D --> D1[CGM1.0...CGM2.6]
+    D1 --> D1a[sessionFile]
+    D1 --> D1b[anomalyException]
+    D1 --> D1c[musculoSkeletalModel]
